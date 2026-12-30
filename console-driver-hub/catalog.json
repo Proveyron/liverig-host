@@ -1,0 +1,1895 @@
+{
+  "version": 3,
+  "generated": "2026-11-24",
+  "packages": [
+    {
+      "key": "behringer-xuf",
+      "vendor": "Behringer",
+      "family": "X-UF",
+      "series": "X32 / legacy USB card",
+      "inf": "behringer_xuf_usb.inf",
+      "ks": "behringer_xuf_usb_avs.inf",
+      "winusb": "",
+      "provider": "Behringer",
+      "cp": "X-UF USB Control Panel.exe",
+      "cpArgs": "",
+      "asio": [
+        {
+          "name": "Behringer X-UF USB ASIO x64",
+          "guid": "{AC62DE1F-71A4-4C03-A420-28DAE8F3B90E}",
+          "x64": "behringer_xuf_asio_x64.dll",
+          "x86": "behringer_xuf_asio.dll",
+          "x86name": "Behringer X-UF USB ASIO",
+          "x86guid": "{FE348C64-E1C9-46EB-8578-A446A650BD23}"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "Legacy X32 USB card. Uses Behringer's own control protocol.",
+      "source": "C:\\Program Files\\behringer\\UsbAudioDriver_XUF",
+      "consoleCount": 5
+    },
+    {
+      "key": "behringer-xusb",
+      "vendor": "Behringer",
+      "family": "X-USB",
+      "series": "X32 USB card",
+      "inf": "x-usb_audio.inf",
+      "ks": "x-usb_audioks.inf",
+      "winusb": "",
+      "provider": "Behringer",
+      "cp": "XUSBAudioCplApp.exe",
+      "cpArgs": "",
+      "asio": [
+        {
+          "name": "X-USB ASIO Driver",
+          "guid": "{C7EF01B0-C3E3-4297-8B16-C9B1D4170C63}",
+          "x64": "x-usb_audioasio_x64.dll",
+          "x86": "x-usb_audioasio.dll"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "The X32 family's 32x32 USB card.",
+      "source": "C:\\Program Files\\behringer\\X-USB_Audio_Driver\\x64",
+      "consoleCount": 5
+    },
+    {
+      "key": "behringer-wing",
+      "vendor": "Behringer",
+      "family": "WING",
+      "series": "WING USB card",
+      "inf": "wing-usb_audio.inf",
+      "ks": "wing-usb_audioks.inf",
+      "winusb": "",
+      "provider": "Behringer",
+      "cp": "WINGUSBAudioCplApp.exe",
+      "cpArgs": "",
+      "asio": [
+        {
+          "name": "WING-USB ASIO Driver",
+          "guid": "{773B9AF1-25D4-4647-91AE-4938F8FA25FB}",
+          "x64": "wing-usb_audioasio_x64.dll",
+          "x86": "wing-usb_audioasio.dll"
+        }
+      ],
+      "channels": "48 x 48",
+      "notes": "48x48 USB card built into every WING.",
+      "source": "C:\\Program Files\\behringer\\WING-USB_Audio_Driver\\x64",
+      "consoleCount": 3
+    },
+    {
+      "key": "klark-dn32live",
+      "vendor": "Klark Teknik",
+      "family": "DN32-LIVE",
+      "series": "M32 / DN32-LIVE",
+      "inf": "dn32live_audio.inf",
+      "ks": "dn32live_audioks.inf",
+      "winusb": "",
+      "provider": "Klark Teknik",
+      "cp": "DN32LiveAudioCplApp.exe",
+      "cpArgs": "",
+      "asio": [
+        {
+          "name": "DN32-LIVE ASIO Driver",
+          "guid": "{C4717BE5-607C-487E-A8EA-F7D41479C8A6}",
+          "x64": "dn32live_audioasio_x64.dll",
+          "x86": "dn32live_audioasio.dll"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card with USB audio and SD recording.",
+      "source": "C:\\Program Files\\KLARK TEKNIK\\DN32-LIVE_Audio_Driver\\x64",
+      "consoleCount": 3
+    },
+    {
+      "key": "klark-dn32usb",
+      "vendor": "Klark Teknik",
+      "family": "DN32-USB",
+      "series": "M32 / DN32-USB",
+      "inf": "dn32usb_audio.inf",
+      "ks": "dn32usb_audioks.inf",
+      "winusb": "",
+      "provider": "Klark Teknik",
+      "cp": "DN32USBAudioCplApp.exe",
+      "cpArgs": "",
+      "asio": [
+        {
+          "name": "DN32-USB ASIO Driver",
+          "guid": "{1230F222-E2DE-4D1A-888A-FD799740B6EE}",
+          "x64": "dn32usb_audioasio_x64.dll",
+          "x86": "dn32usb_audioasio.dll"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card, 32x32 USB audio.",
+      "source": "C:\\Program Files\\KLARK TEKNIK\\DN32-USB_Audio_Driver\\W10_x64",
+      "consoleCount": 3
+    },
+    {
+      "key": "allenheath-sq",
+      "vendor": "Allen & Heath",
+      "family": "SQ",
+      "series": "SQ",
+      "inf": "SQUSBDriver.inf",
+      "ks": "SQUSBDriverks.inf",
+      "winusb": "",
+      "provider": "Allen & Heath",
+      "cp": "SQCPAH.exe",
+      "cpArgs": "",
+      "asio": [
+        {
+          "name": "SQ ASIO Driver",
+          "guid": "{C7163526-BE6E-41E8-A9DC-0F01B7397DAF}",
+          "x64": "SQUSBDriverasio_x64.dll",
+          "x86": "SQUSBDriverasio.dll"
+        }
+      ],
+      "channels": "32 x 32 @ 96 kHz",
+      "notes": "32x32 at the console's own 96 kHz clock.",
+      "source": "C:\\Program Files\\Allen & Heath\\SQDriver\\W10_x64",
+      "consoleCount": 3
+    },
+    {
+      "key": "soundcraft-usb",
+      "vendor": "Soundcraft",
+      "family": "USB Audio",
+      "series": "Ui / Si / Signature",
+      "inf": "SoundcraftUSBAudio.inf",
+      "ks": "SoundcraftUSBAudioks.inf",
+      "winusb": "",
+      "provider": "Soundcraft",
+      "cp": "SoundcraftUSBCpl.exe",
+      "cpArgs": "",
+      "asio": [
+        {
+          "name": "Soundcraft USB Audio ASIO",
+          "guid": "{84CFDE4D-7599-467E-8C1B-294BE70DD7B1}",
+          "x64": "SoundcraftUSBAudioasio_x64.dll",
+          "x86": "SoundcraftUSBAudioasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "source": "C:\\Program Files\\Harman Pro\\Soundcraft\\Multi-channel USB Audio",
+      "consoleCount": 7
+    },
+    {
+      "key": "presonus-audiobox",
+      "vendor": "PreSonus",
+      "family": "AudioBox",
+      "series": "AudioBox",
+      "inf": "paeusbaudio.inf",
+      "ks": "paeusbaudioks.inf",
+      "winusb": "",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "AudioBox ASIO Driver",
+          "guid": "{AD977C2C-6160-45DA-A6D0-58C3574B5E6A}",
+          "x64": "paeusbaudioasio_x64.dll",
+          "x86": "paeusbaudioasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\AudioBox\\x64",
+      "consoleCount": 8
+    },
+    {
+      "key": "presonus-studio",
+      "vendor": "PreSonus",
+      "family": "Studio",
+      "series": "Studio",
+      "inf": "PaeStudioUsb.inf",
+      "ks": "PaeStudioUsbks.inf",
+      "winusb": "",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "Studio USB ASIO Driver",
+          "guid": "{AA574D50-0956-4E63-9079-9592460984E0}",
+          "x64": "PaeStudioUsbasio_x64.dll",
+          "x86": "PaeStudioUsbasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\StudioUSB\\x64",
+      "consoleCount": 10
+    },
+    {
+      "key": "presonus-studiolive3",
+      "vendor": "PreSonus",
+      "family": "StudioLive Series III",
+      "series": "StudioLive Series III / SE",
+      "inf": "PaeStudioLive3.inf",
+      "ks": "PaeStudioLive3ks.inf",
+      "winusb": "PaeStudioLive3winusb.inf",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "StudioLive Series III ASIO",
+          "guid": "{54EDCF0E-7758-4699-8D92-19042B3F5E70}",
+          "x64": "PaeStudioLive3asio_x64.dll",
+          "x86": "PaeStudioLive3asio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\StudioLive3\\x64",
+      "consoleCount": 13
+    },
+    {
+      "key": "presonus-studiolivear",
+      "vendor": "PreSonus",
+      "family": "StudioLive AR",
+      "series": "StudioLive AR",
+      "inf": "PaeStudioLiveAR.inf",
+      "ks": "PaeStudioLiveARks.inf",
+      "winusb": "",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "StudioLive AR ASIO",
+          "guid": "{D4FBC11F-F215-43B5-8ADD-1EE464CF7074}",
+          "x64": "PaeStudioLiveARasio_x64.dll",
+          "x86": "PaeStudioLiveARasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\StudioLiveAR\\x64",
+      "consoleCount": 7
+    },
+    {
+      "key": "presonus-revelator",
+      "vendor": "PreSonus",
+      "family": "Revelator",
+      "series": "Revelator",
+      "inf": "paedspusb.inf",
+      "ks": "paedspusbks.inf",
+      "winusb": "",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "Revelator ASIO",
+          "guid": "{17336E52-66AF-4348-999E-5FC7286C6CED}",
+          "x64": "PaeDSPUSBasio_x64.dll",
+          "x86": "PaeDSPUSBasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Revelator and Revelator Dynamic USB microphones/interfaces.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\DSPUSBSeries\\x64",
+      "consoleCount": 4
+    },
+    {
+      "key": "presonus-studio192",
+      "vendor": "PreSonus",
+      "family": "Studio 192",
+      "series": "Studio 192",
+      "inf": "PaeStudio192.inf",
+      "ks": "PaeStudio192ks.inf",
+      "winusb": "",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "Studio 192 ASIO",
+          "guid": "{02BCE203-BD53-468E-B37D-8EE730B1806E}",
+          "x64": "PaeStudio192asio_x64.dll",
+          "x86": "PaeStudio192asio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 192 and Studio 192 Mobile.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\Studio192\\x64",
+      "consoleCount": 2
+    },
+    {
+      "key": "presonus-iostation",
+      "vendor": "PreSonus",
+      "family": "ioStation",
+      "series": "ioStation",
+      "inf": "Pae_ioStation.inf",
+      "ks": "Pae_ioStationks.inf",
+      "winusb": "",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "ioStation ASIO Driver",
+          "guid": "{B00F6E2B-1C95-46F3-90B0-12CED9524042}",
+          "x64": "Pae_ioStationasio_x64.dll",
+          "x86": "Pae_ioStationasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "ioStation 24c production interface.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\ioStation\\x64",
+      "consoleCount": 1
+    },
+    {
+      "key": "presonus-studioliveclassic",
+      "vendor": "PreSonus",
+      "family": "StudioLive Classic",
+      "series": "StudioLive Classic",
+      "inf": "PaeSLClassicUSB.inf",
+      "ks": "PaeSLClassicUSBks.inf",
+      "winusb": "PaeSLClassicUSBwinusb.inf",
+      "provider": "PreSonus",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "StudioLive Classic USB",
+          "guid": "{44219045-5008-45BF-B88A-A20A6D8C51F0}",
+          "x64": "PaeSLClassicUSBasio_x64.dll",
+          "x86": "PaeSLClassicUSBasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "StudioLive 16.0.2 USB classic.",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\StudioLiveClassic\\x64",
+      "consoleCount": 1
+    },
+    {
+      "key": "fender-quantum",
+      "vendor": "Fender",
+      "family": "Quantum",
+      "series": "Quantum",
+      "inf": "fenderquantumusb.inf",
+      "ks": "fenderquantumusbks.inf",
+      "winusb": "",
+      "provider": "Fender",
+      "cp": "C:\\Program Files\\Fender\\Universal Control\\Universal Control.exe",
+      "cpArgs": "-asio",
+      "asio": [
+        {
+          "name": "Quantum HD ASIO",
+          "guid": "{347CBBC6-51B7-4575-864A-3D2D2D3BF2E2}",
+          "x64": "FenderQuantumUSBasio_x64.dll",
+          "x86": "FenderQuantumUSBasio.dll"
+        },
+        {
+          "name": "Quantum ES ASIO",
+          "guid": "{04213D76-6E4F-4B55-8A3E-56AA4280EFFA}",
+          "x64": "FenderQuantumUSBasio_x64.dll",
+          "x86": "FenderQuantumUSBasio.dll"
+        }
+      ],
+      "channels": "",
+      "notes": "Fender Quantum HD/ES interfaces (PreSonus engine).",
+      "source": "C:\\Program Files\\Fender\\Universal Control\\Drivers\\QuantumUSB\\x64",
+      "consoleCount": 4
+    }
+  ],
+  "consoles": [
+    {
+      "id": "allenheath-sq-19",
+      "vendor": "Allen & Heath",
+      "series": "SQ",
+      "model": "SQ-5",
+      "package": "allenheath-sq",
+      "ids": [
+        {
+          "vid": "22F0",
+          "pid": "0019"
+        }
+      ],
+      "channels": "32 x 32 @ 96 kHz",
+      "notes": "32x32 at the console's own 96 kHz clock.",
+      "vid": "22F0",
+      "pid": "0019"
+    },
+    {
+      "id": "allenheath-sq-20",
+      "vendor": "Allen & Heath",
+      "series": "SQ",
+      "model": "SQ-6",
+      "package": "allenheath-sq",
+      "ids": [
+        {
+          "vid": "22F0",
+          "pid": "0019"
+        }
+      ],
+      "channels": "32 x 32 @ 96 kHz",
+      "notes": "32x32 at the console's own 96 kHz clock.",
+      "vid": "22F0",
+      "pid": "0019"
+    },
+    {
+      "id": "allenheath-sq-21",
+      "vendor": "Allen & Heath",
+      "series": "SQ",
+      "model": "SQ-7",
+      "package": "allenheath-sq",
+      "ids": [
+        {
+          "vid": "22F0",
+          "pid": "0019"
+        }
+      ],
+      "channels": "32 x 32 @ 96 kHz",
+      "notes": "32x32 at the console's own 96 kHz clock.",
+      "vid": "22F0",
+      "pid": "0019"
+    },
+    {
+      "id": "behringer-wing-10",
+      "vendor": "Behringer",
+      "series": "WING USB card",
+      "model": "WING",
+      "package": "behringer-wing",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "050B"
+        }
+      ],
+      "channels": "48 x 48",
+      "notes": "48x48 USB card built into every WING.",
+      "vid": "1397",
+      "pid": "050B"
+    },
+    {
+      "id": "behringer-wing-12",
+      "vendor": "Behringer",
+      "series": "WING USB card",
+      "model": "WING Compact",
+      "package": "behringer-wing",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "050B"
+        }
+      ],
+      "channels": "48 x 48",
+      "notes": "48x48 USB card built into every WING.",
+      "vid": "1397",
+      "pid": "050B"
+    },
+    {
+      "id": "behringer-wing-11",
+      "vendor": "Behringer",
+      "series": "WING USB card",
+      "model": "WING Rack",
+      "package": "behringer-wing",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "050B"
+        }
+      ],
+      "channels": "48 x 48",
+      "notes": "48x48 USB card built into every WING.",
+      "vid": "1397",
+      "pid": "050B"
+    },
+    {
+      "id": "behringer-xuf-0",
+      "vendor": "Behringer",
+      "series": "X32 / legacy USB card",
+      "model": "X32",
+      "package": "behringer-xuf",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "0006"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "Legacy X32 USB card. Uses Behringer's own control protocol.",
+      "vid": "1397",
+      "pid": "0006"
+    },
+    {
+      "id": "behringer-xuf-1",
+      "vendor": "Behringer",
+      "series": "X32 / legacy USB card",
+      "model": "X32 Compact",
+      "package": "behringer-xuf",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "0006"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "Legacy X32 USB card. Uses Behringer's own control protocol.",
+      "vid": "1397",
+      "pid": "0006"
+    },
+    {
+      "id": "behringer-xuf-4",
+      "vendor": "Behringer",
+      "series": "X32 / legacy USB card",
+      "model": "X32 Core",
+      "package": "behringer-xuf",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "0006"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "Legacy X32 USB card. Uses Behringer's own control protocol.",
+      "vid": "1397",
+      "pid": "0006"
+    },
+    {
+      "id": "behringer-xuf-2",
+      "vendor": "Behringer",
+      "series": "X32 / legacy USB card",
+      "model": "X32 Producer",
+      "package": "behringer-xuf",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "0006"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "Legacy X32 USB card. Uses Behringer's own control protocol.",
+      "vid": "1397",
+      "pid": "0006"
+    },
+    {
+      "id": "behringer-xuf-3",
+      "vendor": "Behringer",
+      "series": "X32 / legacy USB card",
+      "model": "X32 Rack",
+      "package": "behringer-xuf",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "0006"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "Legacy X32 USB card. Uses Behringer's own control protocol.",
+      "vid": "1397",
+      "pid": "0006"
+    },
+    {
+      "id": "behringer-xusb-5",
+      "vendor": "Behringer",
+      "series": "X32 USB card",
+      "model": "X32",
+      "package": "behringer-xusb",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "00D3"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "The X32 family's 32x32 USB card.",
+      "vid": "1397",
+      "pid": "00D3"
+    },
+    {
+      "id": "behringer-xusb-6",
+      "vendor": "Behringer",
+      "series": "X32 USB card",
+      "model": "X32 Compact",
+      "package": "behringer-xusb",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "00D3"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "The X32 family's 32x32 USB card.",
+      "vid": "1397",
+      "pid": "00D3"
+    },
+    {
+      "id": "behringer-xusb-9",
+      "vendor": "Behringer",
+      "series": "X32 USB card",
+      "model": "X32 Core",
+      "package": "behringer-xusb",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "00D3"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "The X32 family's 32x32 USB card.",
+      "vid": "1397",
+      "pid": "00D3"
+    },
+    {
+      "id": "behringer-xusb-7",
+      "vendor": "Behringer",
+      "series": "X32 USB card",
+      "model": "X32 Producer",
+      "package": "behringer-xusb",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "00D3"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "The X32 family's 32x32 USB card.",
+      "vid": "1397",
+      "pid": "00D3"
+    },
+    {
+      "id": "behringer-xusb-8",
+      "vendor": "Behringer",
+      "series": "X32 USB card",
+      "model": "X32 Rack",
+      "package": "behringer-xusb",
+      "ids": [
+        {
+          "vid": "1397",
+          "pid": "00D3"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "The X32 family's 32x32 USB card.",
+      "vid": "1397",
+      "pid": "00D3"
+    },
+    {
+      "id": "fender-quantum-78",
+      "vendor": "Fender",
+      "series": "Quantum",
+      "model": "Quantum ES 2",
+      "package": "fender-quantum",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0609"
+        }
+      ],
+      "channels": "",
+      "notes": "Fender Quantum HD/ES interfaces (PreSonus engine).",
+      "vid": "194F",
+      "pid": "0609"
+    },
+    {
+      "id": "fender-quantum-77",
+      "vendor": "Fender",
+      "series": "Quantum",
+      "model": "Quantum ES 4",
+      "package": "fender-quantum",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "060B"
+        }
+      ],
+      "channels": "",
+      "notes": "Fender Quantum HD/ES interfaces (PreSonus engine).",
+      "vid": "194F",
+      "pid": "060B"
+    },
+    {
+      "id": "fender-quantum-76",
+      "vendor": "Fender",
+      "series": "Quantum",
+      "model": "Quantum HD 2",
+      "package": "fender-quantum",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "060D"
+        },
+        {
+          "vid": "194F",
+          "pid": "0619"
+        },
+        {
+          "vid": "194F",
+          "pid": "061B"
+        },
+        {
+          "vid": "1ED8",
+          "pid": "020C"
+        },
+        {
+          "vid": "1ED8",
+          "pid": "020E"
+        },
+        {
+          "vid": "1ED8",
+          "pid": "020F"
+        }
+      ],
+      "channels": "",
+      "notes": "Fender Quantum HD/ES interfaces (PreSonus engine).",
+      "vid": "194F",
+      "pid": "060D"
+    },
+    {
+      "id": "fender-quantum-75",
+      "vendor": "Fender",
+      "series": "Quantum",
+      "model": "Quantum HD 8",
+      "package": "fender-quantum",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "060F"
+        },
+        {
+          "vid": "194F",
+          "pid": "061A"
+        },
+        {
+          "vid": "194F",
+          "pid": "061C"
+        },
+        {
+          "vid": "1ED8",
+          "pid": "0210"
+        },
+        {
+          "vid": "1ED8",
+          "pid": "0212"
+        },
+        {
+          "vid": "1ED8",
+          "pid": "0213"
+        }
+      ],
+      "channels": "",
+      "notes": "Fender Quantum HD/ES interfaces (PreSonus engine).",
+      "vid": "194F",
+      "pid": "060F"
+    },
+    {
+      "id": "klark-dn32live-13",
+      "vendor": "Klark Teknik",
+      "series": "M32 / DN32-LIVE",
+      "model": "Midas M32",
+      "package": "klark-dn32live",
+      "ids": [
+        {
+          "vid": "26A0",
+          "pid": "0500"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card with USB audio and SD recording.",
+      "vid": "26A0",
+      "pid": "0500"
+    },
+    {
+      "id": "klark-dn32live-15",
+      "vendor": "Klark Teknik",
+      "series": "M32 / DN32-LIVE",
+      "model": "Midas M32C",
+      "package": "klark-dn32live",
+      "ids": [
+        {
+          "vid": "26A0",
+          "pid": "0500"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card with USB audio and SD recording.",
+      "vid": "26A0",
+      "pid": "0500"
+    },
+    {
+      "id": "klark-dn32live-14",
+      "vendor": "Klark Teknik",
+      "series": "M32 / DN32-LIVE",
+      "model": "Midas M32R",
+      "package": "klark-dn32live",
+      "ids": [
+        {
+          "vid": "26A0",
+          "pid": "0500"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card with USB audio and SD recording.",
+      "vid": "26A0",
+      "pid": "0500"
+    },
+    {
+      "id": "klark-dn32usb-16",
+      "vendor": "Klark Teknik",
+      "series": "M32 / DN32-USB",
+      "model": "Midas M32",
+      "package": "klark-dn32usb",
+      "ids": [
+        {
+          "vid": "26A0",
+          "pid": "0003"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card, 32x32 USB audio.",
+      "vid": "26A0",
+      "pid": "0003"
+    },
+    {
+      "id": "klark-dn32usb-18",
+      "vendor": "Klark Teknik",
+      "series": "M32 / DN32-USB",
+      "model": "Midas M32C",
+      "package": "klark-dn32usb",
+      "ids": [
+        {
+          "vid": "26A0",
+          "pid": "0003"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card, 32x32 USB audio.",
+      "vid": "26A0",
+      "pid": "0003"
+    },
+    {
+      "id": "klark-dn32usb-17",
+      "vendor": "Klark Teknik",
+      "series": "M32 / DN32-USB",
+      "model": "Midas M32R",
+      "package": "klark-dn32usb",
+      "ids": [
+        {
+          "vid": "26A0",
+          "pid": "0003"
+        }
+      ],
+      "channels": "32 x 32",
+      "notes": "M32 expansion card, 32x32 USB audio.",
+      "vid": "26A0",
+      "pid": "0003"
+    },
+    {
+      "id": "presonus-audiobox-31",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox 1818VSL",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0103"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "0103"
+    },
+    {
+      "id": "presonus-audiobox-29",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox 22VSL",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0100"
+        },
+        {
+          "vid": "194F",
+          "pid": "0101"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "0100"
+    },
+    {
+      "id": "presonus-audiobox-30",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox 44VSL",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0102"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "0102"
+    },
+    {
+      "id": "presonus-audiobox-36",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox Go",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "040B"
+        },
+        {
+          "vid": "1ED8",
+          "pid": "0214"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "040B"
+    },
+    {
+      "id": "presonus-audiobox-32",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox USB",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0301"
+        },
+        {
+          "vid": "194F",
+          "pid": "0302"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "0301"
+    },
+    {
+      "id": "presonus-audiobox-35",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox USB 96",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0303"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "0303"
+    },
+    {
+      "id": "presonus-audiobox-33",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox USB iOne",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0401"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "0401"
+    },
+    {
+      "id": "presonus-audiobox-34",
+      "vendor": "PreSonus",
+      "series": "AudioBox",
+      "model": "AudioBox USB iTwo",
+      "package": "presonus-audiobox",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0403"
+        }
+      ],
+      "channels": "",
+      "notes": "Bus-powered AudioBox interfaces; ASIO + WDM.",
+      "vid": "194F",
+      "pid": "0403"
+    },
+    {
+      "id": "presonus-iostation-73",
+      "vendor": "PreSonus",
+      "series": "ioStation",
+      "model": "ioStation 24c",
+      "package": "presonus-iostation",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0208"
+        }
+      ],
+      "channels": "",
+      "notes": "ioStation 24c production interface.",
+      "vid": "194F",
+      "pid": "0208"
+    },
+    {
+      "id": "presonus-revelator-67",
+      "vendor": "PreSonus",
+      "series": "Revelator",
+      "model": "Revelator",
+      "package": "presonus-revelator",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0D01"
+        },
+        {
+          "vid": "194F",
+          "pid": "0D08"
+        },
+        {
+          "vid": "194F",
+          "pid": "0D03"
+        },
+        {
+          "vid": "194F",
+          "pid": "0D09"
+        }
+      ],
+      "channels": "",
+      "notes": "Revelator and Revelator Dynamic USB microphones/interfaces.",
+      "vid": "194F",
+      "pid": "0D01"
+    },
+    {
+      "id": "presonus-revelator-68",
+      "vendor": "PreSonus",
+      "series": "Revelator",
+      "model": "Revelator Dynamic",
+      "package": "presonus-revelator",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0D04"
+        },
+        {
+          "vid": "194F",
+          "pid": "0D0A"
+        },
+        {
+          "vid": "194F",
+          "pid": "0D06"
+        },
+        {
+          "vid": "194F",
+          "pid": "0D0B"
+        }
+      ],
+      "channels": "",
+      "notes": "Revelator and Revelator Dynamic USB microphones/interfaces.",
+      "vid": "194F",
+      "pid": "0D04"
+    },
+    {
+      "id": "presonus-revelator-69",
+      "vendor": "PreSonus",
+      "series": "Revelator",
+      "model": "Revelator IO 24",
+      "package": "presonus-revelator",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0407"
+        },
+        {
+          "vid": "194F",
+          "pid": "0422"
+        },
+        {
+          "vid": "194F",
+          "pid": "0406"
+        },
+        {
+          "vid": "194F",
+          "pid": "0423"
+        }
+      ],
+      "channels": "",
+      "notes": "Revelator and Revelator Dynamic USB microphones/interfaces.",
+      "vid": "194F",
+      "pid": "0407"
+    },
+    {
+      "id": "presonus-revelator-70",
+      "vendor": "PreSonus",
+      "series": "Revelator",
+      "model": "Revelator IO 44",
+      "package": "presonus-revelator",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "041A"
+        },
+        {
+          "vid": "194F",
+          "pid": "0424"
+        },
+        {
+          "vid": "194F",
+          "pid": "0419"
+        },
+        {
+          "vid": "194F",
+          "pid": "0425"
+        }
+      ],
+      "channels": "",
+      "notes": "Revelator and Revelator Dynamic USB microphones/interfaces.",
+      "vid": "194F",
+      "pid": "041A"
+    },
+    {
+      "id": "presonus-studio-39",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 1810",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0106"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "0106"
+    },
+    {
+      "id": "presonus-studio-45",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 1810c",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "010C"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "010C"
+    },
+    {
+      "id": "presonus-studio-40",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 1824",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0107"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "0107"
+    },
+    {
+      "id": "presonus-studio-46",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 1824c",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "010D"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "010D"
+    },
+    {
+      "id": "presonus-studio-41",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 24",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0108"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "0108"
+    },
+    {
+      "id": "presonus-studio-42",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 24c",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0109"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "0109"
+    },
+    {
+      "id": "presonus-studio-37",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 26",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0104"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "0104"
+    },
+    {
+      "id": "presonus-studio-43",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 26c",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "010A"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "010A"
+    },
+    {
+      "id": "presonus-studio-38",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 68",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0105"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "0105"
+    },
+    {
+      "id": "presonus-studio-44",
+      "vendor": "PreSonus",
+      "series": "Studio",
+      "model": "Studio 68c",
+      "package": "presonus-studio",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "010B"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 24/26/68/1810/1824 family.",
+      "vid": "194F",
+      "pid": "010B"
+    },
+    {
+      "id": "presonus-studio192-71",
+      "vendor": "PreSonus",
+      "series": "Studio 192",
+      "model": "Studio 192",
+      "package": "presonus-studio192",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0601"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 192 and Studio 192 Mobile.",
+      "vid": "194F",
+      "pid": "0601"
+    },
+    {
+      "id": "presonus-studio192-72",
+      "vendor": "PreSonus",
+      "series": "Studio 192",
+      "model": "Studio 192 Mobile",
+      "package": "presonus-studio192",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0603"
+        }
+      ],
+      "channels": "",
+      "notes": "Studio 192 and Studio 192 Mobile.",
+      "vid": "194F",
+      "pid": "0603"
+    },
+    {
+      "id": "presonus-studiolivear-61",
+      "vendor": "PreSonus",
+      "series": "StudioLive AR",
+      "model": "StudioLive AR12",
+      "package": "presonus-studiolivear",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0702"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "vid": "194F",
+      "pid": "0702"
+    },
+    {
+      "id": "presonus-studiolivear-65",
+      "vendor": "PreSonus",
+      "series": "StudioLive AR",
+      "model": "StudioLive AR12c",
+      "package": "presonus-studiolivear",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0706"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "vid": "194F",
+      "pid": "0706"
+    },
+    {
+      "id": "presonus-studiolivear-60",
+      "vendor": "PreSonus",
+      "series": "StudioLive AR",
+      "model": "StudioLive AR16",
+      "package": "presonus-studiolivear",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0701"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "vid": "194F",
+      "pid": "0701"
+    },
+    {
+      "id": "presonus-studiolivear-66",
+      "vendor": "PreSonus",
+      "series": "StudioLive AR",
+      "model": "StudioLive AR16c",
+      "package": "presonus-studiolivear",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0707"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "vid": "194F",
+      "pid": "0707"
+    },
+    {
+      "id": "presonus-studiolivear-63",
+      "vendor": "PreSonus",
+      "series": "StudioLive AR",
+      "model": "StudioLive AR22",
+      "package": "presonus-studiolivear",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0704"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "vid": "194F",
+      "pid": "0704"
+    },
+    {
+      "id": "presonus-studiolivear-62",
+      "vendor": "PreSonus",
+      "series": "StudioLive AR",
+      "model": "StudioLive AR8",
+      "package": "presonus-studiolivear",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0703"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "vid": "194F",
+      "pid": "0703"
+    },
+    {
+      "id": "presonus-studiolivear-64",
+      "vendor": "PreSonus",
+      "series": "StudioLive AR",
+      "model": "StudioLive AR8c",
+      "package": "presonus-studiolivear",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0705"
+        }
+      ],
+      "channels": "",
+      "notes": "Hybrid analog/USB StudioLive AR mixers.",
+      "vid": "194F",
+      "pid": "0705"
+    },
+    {
+      "id": "presonus-studioliveclassic-74",
+      "vendor": "PreSonus",
+      "series": "StudioLive Classic",
+      "model": "StudioLive 16.0.2 USB",
+      "package": "presonus-studioliveclassic",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0901"
+        }
+      ],
+      "channels": "",
+      "notes": "StudioLive 16.0.2 USB classic.",
+      "vid": "194F",
+      "pid": "0901"
+    },
+    {
+      "id": "presonus-studiolive3-48",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 16",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0802"
+        },
+        {
+          "vid": "194F",
+          "pid": "080C"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0802"
+    },
+    {
+      "id": "presonus-studiolive3-51",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 16R",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0805"
+        },
+        {
+          "vid": "194F",
+          "pid": "080F"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0805"
+    },
+    {
+      "id": "presonus-studiolive3-49",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 24",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0803"
+        },
+        {
+          "vid": "194F",
+          "pid": "080D"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0803"
+    },
+    {
+      "id": "presonus-studiolive3-50",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 24R",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0804"
+        },
+        {
+          "vid": "194F",
+          "pid": "080E"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0804"
+    },
+    {
+      "id": "presonus-studiolive3-47",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 32",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0801"
+        },
+        {
+          "vid": "194F",
+          "pid": "080B"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0801"
+    },
+    {
+      "id": "presonus-studiolive3-52",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 32R",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0806"
+        },
+        {
+          "vid": "194F",
+          "pid": "0810"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0806"
+    },
+    {
+      "id": "presonus-studiolive3-54",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 32S",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0808"
+        },
+        {
+          "vid": "194F",
+          "pid": "0812"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0808"
+    },
+    {
+      "id": "presonus-studiolive3-56",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 32SC",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "080A"
+        },
+        {
+          "vid": "194F",
+          "pid": "0814"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "080A"
+    },
+    {
+      "id": "presonus-studiolive3-55",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 32SX",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0809"
+        },
+        {
+          "vid": "194F",
+          "pid": "0813"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0809"
+    },
+    {
+      "id": "presonus-studiolive3-53",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive 64S",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0807"
+        },
+        {
+          "vid": "194F",
+          "pid": "0811"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0807"
+    },
+    {
+      "id": "presonus-studiolive3-59",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive SE16",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0817"
+        },
+        {
+          "vid": "194F",
+          "pid": "081A"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0817"
+    },
+    {
+      "id": "presonus-studiolive3-58",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive SE24",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0816"
+        },
+        {
+          "vid": "194F",
+          "pid": "0819"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0816"
+    },
+    {
+      "id": "presonus-studiolive3-57",
+      "vendor": "PreSonus",
+      "series": "StudioLive Series III / SE",
+      "model": "StudioLive SE32",
+      "package": "presonus-studiolive3",
+      "ids": [
+        {
+          "vid": "194F",
+          "pid": "0815"
+        },
+        {
+          "vid": "194F",
+          "pid": "0818"
+        }
+      ],
+      "channels": "",
+      "notes": "Series III and SE mixers; UC Surface control over USB/Wi-Fi.",
+      "vid": "194F",
+      "pid": "0815"
+    },
+    {
+      "id": "soundcraft-usb-27",
+      "vendor": "Soundcraft",
+      "series": "Ui / Si / Signature",
+      "model": "LX10 series",
+      "package": "soundcraft-usb",
+      "ids": [
+        {
+          "vid": "05FC",
+          "pid": "0018"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "vid": "05FC",
+      "pid": "0018"
+    },
+    {
+      "id": "soundcraft-usb-22",
+      "vendor": "Soundcraft",
+      "series": "Ui / Si / Signature",
+      "model": "MADI-USB Combo card",
+      "package": "soundcraft-usb",
+      "ids": [
+        {
+          "vid": "05FC",
+          "pid": "0010"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "vid": "05FC",
+      "pid": "0010"
+    },
+    {
+      "id": "soundcraft-usb-23",
+      "vendor": "Soundcraft",
+      "series": "Ui / Si / Signature",
+      "model": "Si IMPACT",
+      "package": "soundcraft-usb",
+      "ids": [
+        {
+          "vid": "05FC",
+          "pid": "0011"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "vid": "05FC",
+      "pid": "0011"
+    },
+    {
+      "id": "soundcraft-usb-24",
+      "vendor": "Soundcraft",
+      "series": "Ui / Si / Signature",
+      "model": "Signature Series",
+      "package": "soundcraft-usb",
+      "ids": [
+        {
+          "vid": "05FC",
+          "pid": "0020"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "vid": "05FC",
+      "pid": "0020"
+    },
+    {
+      "id": "soundcraft-usb-25",
+      "vendor": "Soundcraft",
+      "series": "Ui / Si / Signature",
+      "model": "Signature Series 12MTK",
+      "package": "soundcraft-usb",
+      "ids": [
+        {
+          "vid": "05FC",
+          "pid": "0021"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "vid": "05FC",
+      "pid": "0021"
+    },
+    {
+      "id": "soundcraft-usb-26",
+      "vendor": "Soundcraft",
+      "series": "Ui / Si / Signature",
+      "model": "Signature Series 22MTK",
+      "package": "soundcraft-usb",
+      "ids": [
+        {
+          "vid": "05FC",
+          "pid": "0022"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "vid": "05FC",
+      "pid": "0022"
+    },
+    {
+      "id": "soundcraft-usb-28",
+      "vendor": "Soundcraft",
+      "series": "Ui / Si / Signature",
+      "model": "Ui 24",
+      "package": "soundcraft-usb",
+      "ids": [
+        {
+          "vid": "05FC",
+          "pid": "000A"
+        }
+      ],
+      "channels": "",
+      "notes": "Ui24R, Si Impact, Signature MTK and MADI-USB share this package.",
+      "vid": "05FC",
+      "pid": "000A"
+    }
+  ]
+}

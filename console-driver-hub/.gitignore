@@ -1,0 +1,10 @@
+bin/
+obj/
+payload/
+payload.zip
+publish-test/
+publish-test2/
+dist/
+selftest*.txt
+ui-shot*.png
+*.user

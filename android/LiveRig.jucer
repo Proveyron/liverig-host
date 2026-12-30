@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT name="LiveRig Host" projectType="guiapp" bundleIdentifier="online.lucasaudio.liverig"
+              version="0.9.34" companyName="Lucas Silva" companyWebsite="https://www.instagram.com/lucas.silva.audio"
+              id="LvRgAn" useAppConfig="0" addUsingNamespaceToJuceHeader="0"
+              jucerFormatVersion="1" cppLanguageStandard="17" defines="JUCE_APPLICATION_VERSION_STRING=&quot;0.9.34&quot;&#10;LIVERIG_HAS_MP3=1">
+  <MAINGROUP id="6UbJNR" name="LiveRig Host">
+    <GROUP id="fcY4Ca" name="Source">
+      <FILE id="OHGXS4" name="Main.cpp" compile="1" resource="0" file="../Source/Main.cpp"/>
+      <FILE id="GdQoUB" name="Engine.cpp" compile="1" resource="0" file="../Source/Engine.cpp"/>
+      <FILE id="KDieon" name="Engine.h" compile="0" resource="0" file="../Source/Engine.h"/>
+      <FILE id="QxFl0t" name="Rack.cpp" compile="1" resource="0" file="../Source/Rack.cpp"/>
+      <FILE id="e6Zjgt" name="Rack.h" compile="0" resource="0" file="../Source/Rack.h"/>
+      <FILE id="42pbHx" name="Mixer.cpp" compile="1" resource="0" file="../Source/Mixer.cpp"/>
+      <FILE id="J8DVg5" name="PluginManager.cpp" compile="1" resource="0"
+            file="../Source/PluginManager.cpp"/>
+      <FILE id="GRwgEF" name="About.cpp" compile="1" resource="0" file="../Source/About.cpp"/>
+      <FILE id="Aes601" name="Aes67.cpp" compile="1" resource="0" file="../Source/Aes67.cpp"/>
+      <FILE id="Aes602" name="Aes67.h" compile="0" resource="0" file="../Source/Aes67.h"/>
+      <FILE id="Aes603" name="Aes67Net.cpp" compile="1" resource="0" file="../Source/Aes67Net.cpp"/>
+      <FILE id="BltIn1" name="BuiltinPlugins.cpp" compile="1" resource="0" file="../Source/BuiltinPlugins.cpp"/>
+      <FILE id="BltIn2" name="BuiltinPlugins.h" compile="0" resource="0" file="../Source/BuiltinPlugins.h"/>
+      <FILE id="HwPan1" name="HardwarePanel.cpp" compile="1" resource="0" file="../Source/HardwarePanel.cpp"/>
+      <FILE id="HwPan2" name="HardwarePanel.h" compile="0" resource="0" file="../Source/HardwarePanel.h"/>
+      <FILE id="HwSpc1" name="HardwareSpecs.cpp" compile="1" resource="0" file="../Source/HardwareSpecs.cpp"/>
+      <FILE id="CtlCat1" name="ControlCatalog.cpp" compile="1" resource="0" file="../Source/ControlCatalog.cpp"/>
+      <FILE id="UsbAu1" name="UsbAudio.cpp" compile="1" resource="0" file="../Source/UsbAudio.cpp"/>
+      <FILE id="AutoC1" name="Automation.cpp" compile="1" resource="0" file="../Source/Automation.cpp"/>
+      <FILE id="ChatC1" name="Chat.cpp" compile="1" resource="0" file="../Source/Chat.cpp"/>
+      <FILE id="ConsC1" name="ConsoleCatalog.cpp" compile="1" resource="0" file="../Source/ConsoleCatalog.cpp"/>
+      <FILE id="Ui24C1" name="Ui24R.cpp" compile="1" resource="0" file="../Source/Ui24R.cpp"/>
+      <FILE id="Ui24P1" name="Ui24RPanel.cpp" compile="1" resource="0" file="../Source/Ui24RPanel.cpp"/>
+        <GROUP id="FontsG" name="fonts">
+          <FILE id="Font1" name="BarlowSemiCondensed-Medium.ttf" compile="0" resource="1" file="../resources/fonts/BarlowSemiCondensed-Medium.ttf"/>
+          <FILE id="Font2" name="BarlowSemiCondensed-Bold.ttf" compile="0" resource="1" file="../resources/fonts/BarlowSemiCondensed-Bold.ttf"/>
+          <FILE id="Font3" name="ShareTechMono-Regular.ttf" compile="0" resource="1" file="../resources/fonts/ShareTechMono-Regular.ttf"/>
+        <FILE id="Tex1" name="metal_scratched.jpg" compile="0" resource="1" file="../resources/textures/metal_scratched.jpg"/>
+        <FILE id="Tex2" name="vu_amber.jpg" compile="0" resource="1" file="../resources/textures/vu_amber.jpg"/>
+        <FILE id="ConsJ1" name="consoles.json" compile="0" resource="1" file="../resources/consoles.json"/>
+        <FILE id="Splash1" name="splash_audio.png" compile="0" resource="1" file="../resources/splash_audio.png"/>
+        <FILE id="SttPy1" name="liverig_stt.py" compile="0" resource="1" file="../tools/liverig_stt.py"/>
+        <FILE id="AppIcon" name="liverig_icon.png" compile="0" resource="0" file="../resources/icon/liverig_icon.png"/>
+        </GROUP>
+        <GROUP id="RnnoiseG" name="rnnoise">
+        <FILE id="Rnn1" name="celt_lpc.c" compile="1" resource="0" file="../thirdparty/rnnoise/celt_lpc.c"/>
+        <FILE id="Rnn2" name="denoise.c" compile="1" resource="0" file="../thirdparty/rnnoise/denoise.c"/>
+        <FILE id="Rnn3" name="kiss_fft.c" compile="1" resource="0" file="../thirdparty/rnnoise/kiss_fft.c"/>
+        <FILE id="Rnn4" name="nnet.c" compile="1" resource="0" file="../thirdparty/rnnoise/nnet.c"/>
+        <FILE id="Rnn5" name="nnet_default.c" compile="1" resource="0" file="../thirdparty/rnnoise/nnet_default.c"/>
+        <FILE id="Rnn6" name="parse_lpcnet_weights.c" compile="1" resource="0" file="../thirdparty/rnnoise/parse_lpcnet_weights.c"/>
+        <FILE id="Rnn7" name="pitch.c" compile="1" resource="0" file="../thirdparty/rnnoise/pitch.c"/>
+        <FILE id="Rnn8" name="rnn.c" compile="1" resource="0" file="../thirdparty/rnnoise/rnn.c"/>
+        <FILE id="Rnn9" name="rnnoise_data.c" compile="1" resource="0" file="../thirdparty/rnnoise/rnnoise_data.c"/>
+        <FILE id="Rnn10" name="rnnoise_tables.c" compile="1" resource="0" file="../thirdparty/rnnoise/rnnoise_tables.c"/>
+      </GROUP>
+      <GROUP id="ShineG" name="shine">
+          <FILE id="Shine1" name="bitstream.c" compile="1" resource="0" file="../thirdparty/shine/bitstream.c"/>
+          <FILE id="Shine2" name="huffman.c" compile="1" resource="0" file="../thirdparty/shine/huffman.c"/>
+          <FILE id="Shine3" name="l3bitstream.c" compile="1" resource="0" file="../thirdparty/shine/l3bitstream.c"/>
+          <FILE id="Shine4" name="l3loop.c" compile="1" resource="0" file="../thirdparty/shine/l3loop.c"/>
+          <FILE id="Shine5" name="l3mdct.c" compile="1" resource="0" file="../thirdparty/shine/l3mdct.c"/>
+          <FILE id="Shine6" name="l3subband.c" compile="1" resource="0" file="../thirdparty/shine/l3subband.c"/>
+          <FILE id="Shine7" name="layer3.c" compile="1" resource="0" file="../thirdparty/shine/layer3.c"/>
+          <FILE id="Shine8" name="reservoir.c" compile="1" resource="0" file="../thirdparty/shine/reservoir.c"/>
+          <FILE id="Shine9" name="tables.c" compile="1" resource="0" file="../thirdparty/shine/tables.c"/>
+        </GROUP>
+        <FILE id="Recor1" name="Recorder.cpp" compile="1" resource="0" file="../Source/Recorder.cpp"/>
+        <FILE id="Recor2" name="Recorder.h" compile="0" resource="0" file="../Source/Recorder.h"/>
+        <FILE id="RecPn1" name="RecordPanel.cpp" compile="1" resource="0" file="../Source/RecordPanel.cpp"/>
+        <FILE id="RmLnk1" name="RemoteLink.cpp" compile="1" resource="0" file="../Source/RemoteLink.cpp"/>
+      <FILE id="UsbAu2" name="UsbAudio.h" compile="0" resource="0" file="../Source/UsbAudio.h"/>
+        <FILE id="UsbDe1" name="UsbDescriptors.h" compile="0" resource="0" file="../Source/UsbDescriptors.h"/>
+      <FILE id="MnSh01" name="ManualShots.cpp" compile="1" resource="0" file="../Source/ManualShots.cpp"/>
+      <FILE id="7u6tum" name="Picker.cpp" compile="1" resource="0" file="../Source/Picker.cpp"/>
+      <FILE id="7vdfJd" name="Picker.h" compile="0" resource="0" file="../Source/Picker.h"/>
+      <FILE id="Mc191v" name="Matrix.cpp" compile="1" resource="0" file="../Source/Matrix.cpp"/>
+      <FILE id="pLhBGO" name="Matrix.h" compile="0" resource="0" file="../Source/Matrix.h"/>
+      <FILE id="A3iZUe" name="ScreenGrab.cpp" compile="1" resource="0" file="../Source/ScreenGrab.cpp"/>
+      <FILE id="BPl21t" name="ChainBrowser.cpp" compile="1" resource="0"
+            file="../Source/ChainBrowser.cpp"/>
+      <FILE id="yD5afu" name="ChainBrowser.h" compile="0" resource="0" file="../Source/ChainBrowser.h"/>
+      <FILE id="ISyOcK" name="Overlay.cpp" compile="1" resource="0" file="../Source/Overlay.cpp"/>
+      <FILE id="9CBIXu" name="Overlay.h" compile="0" resource="0" file="../Source/Overlay.h"/>
+      <FILE id="ysvtKB" name="AutoTasks.cpp" compile="1" resource="0" file="../Source/AutoTasks.cpp"/>
+      <FILE id="U1M9oT" name="Palette.h" compile="0" resource="0" file="../Source/Palette.h"/>
+      <FILE id="89mxPP" name="Latency.h" compile="0" resource="0" file="../Source/Latency.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <EXPORTFORMATS>
+    <ANDROIDSTUDIO targetFolder="Builds/Android" bigIcon="AppIcon" smallIcon="AppIcon" androidMinimumSDK="26" androidTargetSDK="35"
+                   androidScreenOrientation="landscape" microphonePermissionNeeded="1" androidExternalWritePermission="1"
+                   androidInternetNeeded="1" androidOtherPermissions="android.permission.MANAGE_EXTERNAL_STORAGE android.permission.CHANGE_WIFI_MULTICAST_STATE android.permission.ACCESS_WIFI_STATE android.permission.ACCESS_NETWORK_STATE android.permission.WAKE_LOCK"
+                   androidTheme="@android:style/Theme.NoTitleBar.Fullscreen" androidArchitectures="arm64-v8a"
+                   extraDefs="JUCE_ASIO=0"
+                   androidVersionCode="124"
+                   androidCustomAppBuildGradleContent="    // VST3 plugins built for Android (tools/build_android_plugins.ps1) ship as native libraries;&#10;    // extracted on install so LiveRig can load them (see Engine::installBundledPlugins)&#10;    packaging { jniLibs { useLegacyPackaging = true } }&#10;    sourceSets { main { jniLibs.srcDirs += ['../../../plugins-android'] } }">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" recommendedWarnings="LLVM"/>
+        <CONFIGURATION isDebug="0" name="Release" recommendedWarnings="LLVM" optimisation="3"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_core" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_basics" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_opengl" path="../../deps/JUCE/modules"/>
+      </MODULEPATHS>
+    </ANDROIDSTUDIO>
+  </EXPORTFORMATS>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="0"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_opengl" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_PLUGINHOST_VST3="1" JUCE_PLUGINHOST_LV2="0" JUCE_WEB_BROWSER="0"
+               JUCE_USE_CURL="0" JUCE_USE_ANDROID_OBOE="1"/>
+</JUCERPROJECT>

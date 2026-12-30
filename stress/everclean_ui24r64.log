@@ -1,0 +1,5 @@
+16:28:23  device: ASIO / Soundcraft USB Audio ASIO  48000 Hz, buffer 64, in 32, out 32, latency in/out 112/112
+16:28:23  chain: CALM EverClean
+16:28:25  stage 1: loading up to 8 tracks
+16:28:43  result: 8,80,0,2.9,100.0,100.0,-1,49.4,5.92,1747,64,48000
+16:28:43  finished: DSP limit reached at 8 tracks

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<LIVERIG version="2" visibleChannels="22">
+  <CHANNEL index="0" row="0" name="INPUT 1" colour="47" stereo="0" dualOut="0" inL="10" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="1" row="1" name="INPUT 2" colour="47" stereo="0" dualOut="0" inL="11" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="2" row="2" name="INPUT 3" colour="47" stereo="0" dualOut="0" inL="12" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="3" row="3" name="INPUT 4" colour="47" stereo="0" dualOut="0" inL="13" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="4" row="4" name="INPUT 5" colour="47" stereo="0" dualOut="0" inL="14" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="5" row="5" name="INPUT 6" colour="47" stereo="0" dualOut="0" inL="15" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="6" row="6" name="INPUT 7" colour="47" stereo="0" dualOut="0" inL="16" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="7" row="7" name="INPUT 8" colour="47" stereo="0" dualOut="0" inL="17" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="8" row="8" name="INPUT 9" colour="47" stereo="0" dualOut="0" inL="18" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="9" row="9" name="INPUT 10" colour="47" stereo="0" dualOut="0" inL="19" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="10" row="10" name="INPUT 11" colour="47" stereo="0" dualOut="0" inL="20" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="11" row="11" name="INPUT 12" colour="47" stereo="0" dualOut="0" inL="21" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="12" row="12" name="INPUT 13" colour="47" stereo="0" dualOut="0" inL="22" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="13" row="13" name="INPUT 14" colour="47" stereo="0" dualOut="0" inL="23" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="14" row="14" name="INPUT 15" colour="47" stereo="0" dualOut="0" inL="24" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="15" row="15" name="INPUT 16" colour="47" stereo="0" dualOut="0" inL="25" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="16" row="16" name="INPUT 17" colour="47" stereo="0" dualOut="0" inL="26" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="17" row="17" name="INPUT 18" colour="47" stereo="0" dualOut="0" inL="27" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="18" row="18" name="INPUT 19" colour="47" stereo="0" dualOut="0" inL="28" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="19" row="19" name="INPUT 20" colour="47" stereo="0" dualOut="0" inL="29" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="20" row="20" name="INPUT 21" colour="47" stereo="0" dualOut="0" inL="30" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <CHANNEL index="21" row="21" name="INPUT 22" colour="47" stereo="0" dualOut="0" inL="31" inR="-1" outL="-1" outR="-1" gain="1.0" pan="0.0" mute="0"/>
+  <BUS index="0" name="BUS 1" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="0" outR="-1"/>
+  <BUS index="1" name="BUS 2" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="1" outR="-1"/>
+  <BUS index="2" name="BUS 3" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="2" outR="-1"/>
+  <BUS index="3" name="BUS 4" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="3" outR="-1"/>
+  <BUS index="4" name="BUS 5" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="4" outR="-1"/>
+  <BUS index="5" name="BUS 6" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="5" outR="-1"/>
+  <BUS index="6" name="BUS 7" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="6" outR="-1"/>
+  <BUS index="7" name="BUS 8" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="7" outR="-1"/>
+  <BUS index="8" name="BUS 9" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="8" outR="-1"/>
+  <BUS index="9" name="BUS 10" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" pre="1" outL="9" outR="-1"/>
+  <AUX index="0" name="FX 1" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <AUX index="1" name="FX 2" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <AUX index="2" name="FX 3" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <AUX index="3" name="FX 4" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="0" name="MTX 1" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="1" name="MTX 2" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="2" name="MTX 3" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="3" name="MTX 4" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="4" name="MTX 5" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="5" name="MTX 6" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="6" name="MTX 7" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="7" name="MTX 8" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="8" name="MTX 9" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MATRIX index="9" name="MTX 10" colour="47" stereo="0" pan="0.0" gain="1.0" mute="0" outL="-1" outR="-1"/>
+  <MASTER stereo="1" colour="47" pan="0.0" gain="1.0" mute="0" outL="10" outR="11"/>
+  <MUTEGROUPS/>
+</LIVERIG>

@@ -1,0 +1,9 @@
+type=ASIO
+device=Soundcraft USB Audio ASIO
+buffer=64
+rate=48000
+stages=8,16,32,48,64,96
+seconds=10
+slots=1
+plugins=CALM EverClean
+out=C:\Users\Lucas Silva\Desktop\LiveRig\stress\everclean_ui24r64_1slot.csv

@@ -1,0 +1,8 @@
+﻿type=ASIO
+device=Voicemeeter Virtual ASIO
+buffer=128
+rate=48000
+stages=16,32,48,64,72,80,88
+seconds=20
+plugins=SSLChannel Mono;CLA-2A Mono;C6 Mono;RDeEsser Mono;CLA-76 Mono;REQ 6 Mono;dbx-160 Mono;RCompressor Mono;PuigTec EQP1A Mono;L2 Mono
+out=C:\temp\waves_voicemeeter.csv

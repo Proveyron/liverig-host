@@ -1,0 +1,22 @@
+1:57:47  device: ASIO / Realtek ASIO  48000 Hz, buffer 528, in 2, out 2, latency in/out 528/528
+1:57:47  chain: SSLChannel Mono
+1:57:47  chain: CLA-2A Mono
+1:57:47  chain: C6 Mono
+1:57:47  chain: RDeEsser Mono
+1:57:47  chain: CLA-76 Mono
+1:57:47  chain: REQ 6 Mono
+1:57:47  chain: dbx-160 Mono
+1:57:47  chain: RCompressor Mono
+1:57:47  chain: PuigTec EQP1A Mono
+1:57:47  chain: L2 Mono
+1:57:50  stage 1: loading up to 8 tracks
+1:58:15  result: 8,80,0,1.8,16.0,17.7,-1,5.2,0.63,471.703,528,48000
+1:58:15  stage 2: loading up to 16 tracks
+1:58:40  result: 16,160,0,1.6,20.4,27.0,-1,9.3,1.11,759.828,528,48000
+1:58:40  stage 3: loading up to 32 tracks
+1:59:07  result: 32,320,0,3.8,26.7,43.4,-1,20.6,2.47,1322.8,528,48000
+1:59:07  stage 4: loading up to 64 tracks
+1:59:40  result: 64,640,0,9.9,56.3,73.5,-1,52.1,6.25,2430.96,528,48000
+1:59:40  stage 5: loading up to 96 tracks
+2:00:20  result: 96,960,0,16.9,100.0,100.0,-1,94.0,11.28,3538.68,528,48000
+2:00:20  finished: DSP limit reached at 96 tracks

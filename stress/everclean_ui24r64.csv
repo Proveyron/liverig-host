@@ -1,0 +1,2 @@
+tracks,plugins,load_failures,load_seconds,dsp_avg_pct,dsp_max_pct,xruns,process_cpu_pct_of_machine,process_cpu_cores,private_mem_mb,buffer,sample_rate
+8,80,0,2.9,100.0,100.0,-1,49.4,5.92,1747,64,48000

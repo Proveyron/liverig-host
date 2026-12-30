@@ -1,0 +1,8 @@
+build/
+out/
+.vs/
+*.user
+deps/
+Builds/
+android/plugins-android/
+JuceLibraryCode/

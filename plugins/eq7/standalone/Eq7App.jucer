@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT name="LiveRig EQ7" projectType="guiapp" bundleIdentifier="online.lucasaudio.eq7"
+              version="1.0.0" companyName="Lucas Silva" id="Eq7App1" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1" cppLanguageStandard="17">
+  <MAINGROUP id="Eq7Grp" name="LiveRig EQ7">
+    <GROUP id="Eq7Src" name="Source">
+      <FILE id="Eq7Cpp" name="Eq7App.cpp" compile="1" resource="0" file="Eq7App.cpp"/>
+      <FILE id="Eq7Dsp" name="Eq7Dsp.h" compile="0" resource="0" file="../Eq7Dsp.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <EXPORTFORMATS>
+    <ANDROIDSTUDIO targetFolder="Builds/Android" androidMinimumSDK="26" androidTargetSDK="35"
+                   androidScreenOrientation="landscape" microphonePermissionNeeded="1"
+                   androidVersionCode="1" androidTheme="@android:style/Theme.NoTitleBar.Fullscreen">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" recommendedWarnings="LLVM"/>
+        <CONFIGURATION isDebug="0" name="Release" recommendedWarnings="LLVM" optimisation="3"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_core" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_basics" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors_headless" path="../../../../deps/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="../../../../deps/JUCE/modules"/>
+      </MODULEPATHS>
+    </ANDROIDSTUDIO>
+  </EXPORTFORMATS>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_audio_processors_headless" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="0"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="0"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_PLUGINHOST_VST3="0" JUCE_WEB_BROWSER="0" JUCE_USE_CURL="0"
+               JUCE_USE_ANDROID_OBOE="1"/>
+</JUCERPROJECT>

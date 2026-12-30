@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do LiveRig Host</title>
+<!--
+  Manual do LiveRig Host. Fonte do PDF que vai junto com cada versão.
+  Como atualizar: edite este arquivo, gere as imagens com tools/manual_shots.ps1 (vão para img/)
+  e rode tools/build_manual.ps1, que gera "Manual do LiveRig Host.pdf".
+-->
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  :root { --blue: #2fa9e0; --amber: #f0a030; --red: #e5362e; --ink: #1d2126; --soft: #5b6470; --line: #d9dde3; --paper: #ffffff; --tint: #f4f6f8; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--paper); font-size: 11pt; line-height: 1.55; margin: 0; }
+  main { max-width: 180mm; margin: 0 auto; padding: 0 4mm; }
+  h1 { font-size: 22pt; color: var(--ink); margin: 0 0 4mm; padding-top: 2mm; border-bottom: 3px solid var(--blue); page-break-before: always; }
+  h1 .num { color: var(--blue); margin-right: 3mm; }
+  h2 { font-size: 15pt; margin: 8mm 0 2mm; color: var(--ink); }
+  h3 { font-size: 12pt; margin: 5mm 0 1mm; color: var(--soft); }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 7mm; }
+  li { margin-bottom: 1mm; }
+  b, strong { color: #000; }
+  .btn { display: inline-block; padding: 0 2mm; border-radius: 3px; background: #4a4e56; color: #fff; font-weight: 600; font-size: 9.5pt; white-space: nowrap; }
+  .btn.blue { background: var(--blue); }
+  .key { display: inline-block; padding: 0 1.6mm; border: 1px solid #9aa2ac; border-bottom-width: 2px; border-radius: 3px; font-family: Consolas, monospace; font-size: 9.5pt; background: #fff; white-space: nowrap; }
+  figure { margin: 3mm 0 5mm; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 4px; display: block; }
+  figure.half img { width: 62%; margin: 0 auto; }
+figure.tall img { width: auto; max-width: 62%; max-height: 150mm; margin: 0 auto; }
+figure.pair { display: flex; flex-wrap: wrap; gap: 4mm; align-items: flex-start; justify-content: center; }
+figure.pair figcaption { flex-basis: 100%; }
+figure.pair img { width: auto; max-width: 48%; max-height: 150mm; }
+  figcaption { font-size: 9.5pt; color: var(--soft); margin-top: 1.5mm; text-align: center; }
+  .box { border-radius: 6px; padding: 3mm 4mm; margin: 3mm 0 4mm; page-break-inside: avoid; border-left: 5px solid; }
+  .box .t { font-weight: 700; display: block; margin-bottom: 1mm; }
+  .tip { background: #eaf6fc; border-color: var(--blue); }
+  .warn { background: #fff4e3; border-color: var(--amber); }
+  .stop { background: #fdeceb; border-color: var(--red); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 11mm; margin-bottom: 2.5mm; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 7mm; height: 7mm; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; text-align: center; line-height: 7mm; font-size: 10pt; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 1.5mm 2.5mm; text-align: left; vertical-align: top; }
+  th { background: var(--tint); }
+  .cover { page-break-after: always; text-align: center; padding-top: 45mm; }
+  .cover .logo { font-size: 46pt; font-weight: 800; color: var(--blue); letter-spacing: 1px; }
+  .cover .sub { font-size: 18pt; margin: 4mm 0 14mm; }
+  .cover .ver { color: var(--soft); }
+  .cover .who { margin-top: 40mm; color: var(--soft); font-size: 10pt; }
+  .toc { columns: 2; column-gap: 10mm; font-size: 10.5pt; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc div { break-inside: avoid; margin-bottom: 1mm; }
+  .legend { counter-reset: l; list-style: none; padding-left: 0; }
+  .legend li { counter-increment: l; padding-left: 9mm; position: relative; margin-bottom: 1.5mm; }
+  .legend li::before { content: counter(l); position: absolute; left: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--amber); color: #fff; font-weight: 700; text-align: center; line-height: 6mm; font-size: 9pt; }
+  .small { font-size: 9.5pt; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+
+<section class="cover">
+  <div class="logo">LIVERIG</div>
+  <div class="sub">Manual do LiveRig Host</div>
+  <div class="ver">Versão 0.9.27 &middot; Windows e Android</div>
+  <p style="margin-top:14mm">Um guia passo a passo, do zero ao show.<br>Não precisa saber nada de computador além de abrir programas.</p>
+  <div class="who">LiveRig Host é gratuito e de código aberto (GPL-3.0).<br>Feito por Lucas Silva &middot; Instagram @lucas.silva.audio &middot; Pix: pix@lucas-audio.online</div>
+</section>
+
+<h2 style="page-break-before:always">Sumário</h2>
+<div class="toc">
+  <div><a href="#c1">1. O que é o LiveRig Host</a></div>
+  <div><a href="#c2">2. O que você precisa</a></div>
+  <div><a href="#c3">3. Instalar e abrir</a></div>
+  <div><a href="#c4">4. Primeiro uso, passo a passo</a></div>
+  <div><a href="#c5">5. Conhecendo a tela (Rack)</a></div>
+  <div><a href="#c6">6. Plugins: colocar, abrir, ligar e desligar</a></div>
+  <div><a href="#c7">7. Entradas e saídas (roteamento)</a></div>
+  <div><a href="#c8">8. Nomes, cores e ordem dos canais</a></div>
+  <div><a href="#c9">9. O Mixer</a></div>
+  <div><a href="#c10">10. Selecionar vários canais</a></div>
+  <div><a href="#c11">11. Presets e Chains</a></div>
+  <div><a href="#c12">12. Sessões: salvar e abrir o show</a></div>
+  <div><a href="#c13">13. Plugins: pastas, busca e imagens</a></div>
+  <div><a href="#c14">14. Áudio pela rede: AES67 e Dante</a></div>
+  <div><a href="#c15">15. LiveRig no Android</a></div>
+  <div><a href="#c16">16. Sobre, doação e licenças</a></div>
+  <div><a href="#cA">17. Os plugins analógicos e os reverbs clássicos</a></div>
+  <div><a href="#cRec">18. Gravar as entradas</a></div>
+  <div><a href="#cStress">19. Teste de carga (Stress)</a></div>
+  <div><a href="#c17">20. Atalhos</a></div>
+  <div><a href="#c18">21. Problemas comuns</a></div>
+  <div><a href="#c19">22. Glossário</a></div>
+</div>
+
+<!-- ===================================================================== -->
+<h1 id="c1"><span class="num">1</span>O que é o LiveRig Host</h1>
+<p>Imagine um <b>rack de efeitos</b> daqueles de estúdio, com compressores, equalizadores e reverbs empilhados. O LiveRig Host transforma o seu computador nesse rack, só que usando <b>plugins</b> (os efeitos que você já usa no seu programa de gravação).</p>
+<p>No show, o som sai da mesa ou da interface de áudio, passa pelo computador, ganha os efeitos e volta para a mesa ou para o PA. Tudo ao vivo, com pouco atraso.</p>
+<ul>
+  <li><b>Sem limite de canais nem de plugins</b>: cada canal tem quantos lugares para plugins (chamados de <i>inserts</i>) você precisar. O limite é a força do seu computador.</li>
+  <li><b>Leve</b>: um único arquivo de 5 MB. Abre em cerca de 1 segundo e quase não gasta o processador quando está parado.</li>
+  <li>Funciona com interfaces <b>ASIO</b> (as placas de áudio profissionais), com o áudio comum do Windows e com <b>áudio pela rede (AES67)</b>.</li>
+  <li><b>34 plugins próprios já incluídos</b>: EQ de 7 bandas, EQ gráfico de 31 bandas, compressor, gate com sidechain, <b>20 plugins analógicos</b> com painel de equipamento (compressores, EQs, fita, plate, eco, mola) e <b>10 reverbs clássicos</b>. Não precisa instalar nada (capítulos 6 e 17).</li>
+  <li>Tem uma versão para <b>Android</b> (veja o capítulo 15).</li>
+</ul>
+<div class="box tip"><span class="t">Dica</span>Se alguma palavra deste manual for estranha, procure no <a href="#c19">Glossário</a>, no final.</div>
+
+<!-- ===================================================================== -->
+<h1 id="c2"><span class="num">2</span>O que você precisa</h1>
+<table>
+  <tr><th>Item</th><th>Detalhe</th></tr>
+  <tr><td>Computador</td><td>Windows 10 ou 11, 64 bits. Quanto mais núcleos o processador tiver, mais plugins cabem.</td></tr>
+  <tr><td>Interface de áudio</td><td>De preferência com driver <b>ASIO</b> (quase todas as interfaces profissionais têm). Também funciona com o áudio comum do Windows, mas com mais atraso.</td></tr>
+  <tr><td>Plugins</td><td>Os <b>34 plugins do LiveRig</b> já vêm dentro do programa. Para usar outros, plugins no formato <b>VST3</b> instalados no computador (Waves, FabFilter, UAD, iZotope, gratuitos etc.).</td></tr>
+  <tr><td>Cabos</td><td>Para ligar a mesa (ou os microfones) na interface, e a interface de volta na mesa/PA.</td></tr>
+</table>
+<div class="box warn"><span class="t">Atenção</span>Plugins que usam licença (iLok, Waves License Center, UAD) precisam estar <b>ativados neste computador</b>. O LiveRig não mexe nas licenças.</div>
+
+<!-- ===================================================================== -->
+<h1 id="c3"><span class="num">3</span>Instalar e abrir</h1>
+<p>O LiveRig não tem instalador. Você baixa, descompacta e abre.</p>
+<ol class="steps">
+  <li>Entre na página de versões do projeto no GitHub e baixe o arquivo <b>LiveRigHost-(versão)-win64.zip</b> (o número da versão muda a cada atualização).</li>
+  <li>Clique com o botão direito no arquivo baixado e escolha <b>Extrair tudo...</b>. Escolha uma pasta fácil, por exemplo <b>Documentos\LiveRig</b>.</li>
+  <li>Dentro da pasta, dê dois cliques em <b>LiveRig Host.exe</b>.</li>
+  <li>Se o Windows mostrar a tela azul <b>"O Windows protegeu o computador"</b>, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Isso acontece com programas novos que ainda não são conhecidos pelo Windows.</li>
+</ol>
+<div class="box tip"><span class="t">Dica</span>Clique com o botão direito em <b>LiveRig Host.exe</b> &gt; <b>Enviar para</b> &gt; <b>Área de trabalho (criar atalho)</b> para ter um atalho na tela inicial.</div>
+<p>Na primeira vez, o LiveRig abre <b>vazio</b>, sem nenhum canal:</p>
+<figure><img src="img/01-sessao-vazia.png"><figcaption>O LiveRig aberto pela primeira vez: nenhum canal ainda.</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h1 id="c4"><span class="num">4</span>Primeiro uso, passo a passo</h1>
+<p>Siga estes 5 passos na ordem. Você só precisa fazer isso uma vez; depois o LiveRig lembra de tudo.</p>
+
+<h2>Passo 1 &middot; Escolher a interface de áudio</h2>
+<ol class="steps">
+  <li>Ligue a interface de áudio no computador antes de abrir o LiveRig.</li>
+  <li>Clique no botão <span class="btn">Áudio</span>, no alto da tela.</li>
+  <li>Em <b>Tipo de dispositivo</b>, escolha <b>ASIO</b> (se a sua interface tiver).</li>
+  <li>Em <b>Dispositivo</b>, escolha a sua interface.</li>
+  <li>Marque os canais de <b>entrada</b> e <b>saída</b> que você vai usar.</li>
+  <li>Em <b>Tamanho do buffer</b>, comece com <b>128</b> ou <b>256</b> amostras.</li>
+  <li>Clique em <span class="btn blue">Concluir</span>.</li>
+</ol>
+<figure><img src="img/21-audio.png"><figcaption>A janela Áudio: tipo de dispositivo, interface, canais, taxa de amostragem e buffer.</figcaption></figure>
+<div class="box tip"><span class="t">O que é o buffer?</span>É o tamanho do "pedaço" de som que o computador processa de cada vez. <b>Buffer menor</b> = menos atraso, mas exige mais do computador. <b>Buffer maior</b> = mais folga, porém mais atraso. Se ouvir estalos ou cliques, aumente o buffer.</div>
+
+<h2>Passo 2 &middot; Encontrar os seus plugins</h2>
+<ol class="steps">
+  <li>Clique em <span class="btn">Plugins</span>.</li>
+  <li>Confira se a pasta <b>C:\Program Files\Common Files\VST3</b> está na lista de <b>PASTAS VST3</b>. É lá que quase todos os plugins ficam. Se usar outra pasta, clique em <span class="btn">Adicionar pasta...</span>.</li>
+  <li>Clique em <span class="btn blue">Procurar novos plugins</span> e espere a barra azul chegar ao fim. Pode levar alguns minutos na primeira vez.</li>
+  <li>Opcional, mas recomendado: clique em <span class="btn blue">Abrir só os que faltam</span>. O LiveRig abre cada plugin uma vez para tirar uma foto da tela dele e medir o atraso (latência). Veja o capítulo 13.</li>
+</ol>
+<figure><img src="img/22-plugins.png"><figcaption>A janela Plugins: pastas, procura de plugins e fotos/latência.</figcaption></figure>
+
+<h2>Passo 3 &middot; Criar os canais</h2>
+<p>Cada <b>canal</b> é uma fileira do rack: um instrumento ou voz (Bumbo, Caixa, Voz principal...).</p>
+<ul>
+  <li>Para criar <b>um</b> canal: clique em <b>+ Adicionar canal</b>, embaixo do último canal.</li>
+  <li>Para criar <b>vários</b> de uma vez: clique em <span class="btn">Adicionar canais</span> no alto, digite quantos quer e aperte <span class="key">Enter</span>.</li>
+</ul>
+<figure class="half"><img src="img/02-adicionar-canais.png"><figcaption>"Quantos canais adicionar?": digite o número e confirme.</figcaption></figure>
+<div class="box tip"><span class="t">Dica</span>Um canal novo já vem ligado: <b>entrada N</b> da interface vai para a <b>saída N</b> (o canal 1 usa a entrada 1 e a saída 1, e assim por diante).</div>
+
+<h2>Passo 4 &middot; Conferir entradas e saídas</h2>
+<p>Em cada canal há os botões <span class="btn">IN</span> (entrada) e <span class="btn">OUT</span> (saída). Clique para escolher outro canal da interface. Detalhes no capítulo 7. Se quiser ligar tudo "um para um" de uma vez, use <span class="btn">Rotear 1:1</span>.</p>
+
+<h2>Passo 5 &middot; Colocar o primeiro plugin</h2>
+<ol class="steps">
+  <li>Clique num quadrado com <b>+</b> ao lado de um canal.</li>
+  <li>Escolha o plugin na lista (ou digite o nome na busca) e clique nele.</li>
+  <li>A tela do plugin abre. Ajuste e feche com <span class="key">Esc</span> ou clicando fora dela.</li>
+</ol>
+<p>Pronto: o som daquele canal já está passando pelo plugin. O LiveRig <b>salva tudo sozinho</b> quando você fecha o programa.</p>
+
+<!-- ===================================================================== -->
+<h1 id="c5"><span class="num">5</span>Conhecendo a tela (Rack)</h1>
+<figure><img src="img/03-rack.png"><figcaption>O Rack com uma sessão de show: um canal por fileira, dez plugins por vez na tela.</figcaption></figure>
+<h2>A barra de cima</h2>
+<table>
+  <tr><th>Botão</th><th>Para que serve</th></tr>
+  <tr><td><span class="btn">Adicionar canais</span></td><td>Cria vários canais de uma vez.</td></tr>
+  <tr><td><span class="btn">Chains</span></td><td>Abre as suas cadeias de plugins salvas (capítulo 11).</td></tr>
+  <tr><td><span class="btn">Áudio</span></td><td>Escolhe a interface de áudio, canais e buffer.</td></tr>
+  <tr><td><span class="btn">Plugins</span></td><td>Pastas de plugins, procura e fotos/latência (capítulo 13).</td></tr>
+  <tr><td><span class="btn">Sessão</span></td><td>Nova, abrir, salvar, recentes e enviar para Android (capítulo 12).</td></tr>
+  <tr><td><span class="btn">Rotear 1:1</span></td><td>Liga cada canal N na entrada N e na saída N.</td></tr>
+  <tr><td><span class="btn">I/O</span></td><td>A matriz de entradas e saídas (capítulo 7).</td></tr>
+  <tr><td><span class="btn blue">Rack</span> <span class="btn">Mixer</span></td><td>Troca entre a visão de Rack e a de Mixer (capítulo 9).</td></tr>
+  <tr><td><span class="btn">i</span></td><td>Informações, atalhos, doação e licenças (capítulo 16).</td></tr>
+</table>
+<p>À direita fica a <b>barra de status</b>: interface em uso, taxa de amostragem, buffer (em amostras e milissegundos), número de canais e plugins e o <b>DSP</b> (quanto do tempo disponível o processamento está usando).</p>
+<div class="box warn"><span class="t">Fique de olho no DSP</span>Abaixo de <b>70%</b> está tranquilo. Perto de <b>100%</b> o som começa a falhar: aumente o buffer ou tire alguns plugins.</div>
+
+<h2>O cartão do canal</h2>
+<ol class="legend">
+  <li><b>Número colorido</b>: a cor do canal. Clique para <b>selecionar</b>, arraste para <b>mudar a ordem</b>, clique duas vezes para <b>escolher a cor</b>.</li>
+  <li><b>Nome</b>: clique para selecionar, dois cliques para <b>renomear</b>.</li>
+  <li><b>Ganho (dB)</b>: gire a rodinha do mouse em cima para aumentar ou diminuir (0,5 dB por passo; segure <span class="key">Shift</span> para 0,1 dB). Dois cliques voltam para 0 dB.</li>
+  <li><span class="btn">IN</span> e <span class="btn">OUT</span>: de onde o som entra e para onde ele sai.</li>
+  <li><span class="btn">ST</span>: transforma o canal em <b>estéreo</b> (esquerda e direita).</li>
+  <li><span class="btn">M</span>: <b>mudo</b> (fica laranja quando ligado).</li>
+  <li><b>Medidor</b>: o volume de entrada. Uma barra no canal mono, duas no estéreo. Topo vermelho = som estourando.</li>
+</ol>
+
+<h2>Os cartões de plugin (inserts)</h2>
+<p>Cada canal mostra <b>dez plugins de cada vez</b>. Existe <b>um único</b> quadrado com <b>+</b>, logo depois do último plugin, então dá para colocar quantos quiser. Quando um canal tem mais plugins do que cabem, a fileira dele <b>rola para os lados sozinha</b>, sem mexer nos outros canais:</p>
+<ul>
+  <li>Gire a rodinha do mouse segurando <span class="key">Shift</span> (ou use a rodinha lateral / o touchpad) em cima dos plugins do canal;</li>
+  <li>ou clique num quadrado vazio e <b>arraste para os lados</b>.</li>
+</ul>
+<p>Uma setinha e uma sombra na ponta da fileira avisam que há mais plugins escondidos daquele lado.</p>
+<figure><img src="img/03b-rack-rolagem.png"><figcaption>A voz principal com 7 plugins e o <b>+</b> logo depois do último. Com mais de 10, a fileira rola para os lados.</figcaption></figure>
+<ul>
+  <li>Cada cartão mostra a <b>foto da tela do plugin</b> sem escurecer. Em cima fica uma <b>faixa preta</b> com o botão de liga/desliga, o <b>nome</b> e um aviso em laranja.</li>
+  <li>O <b>botão redondo azul</b> na faixa liga e desliga o plugin (<b>bypass</b>). Desligado, a foto escurece, aparece <b>BYPASS</b> e o som passa direto.</li>
+  <li>O aviso da faixa mostra a <b>latência</b> do plugin (o atraso que ele adiciona) ou o <b>Mix</b> quando ele não está em 100% (ex.: <b>Mix 60%</b>).</li>
+  <li>Embaixo, à esquerda, o nome do <b>preset</b> em uso; à direita, <b>SC: nome do canal</b> quando o plugin usa sidechain de outro canal.</li>
+  <li><b>OFFLINE</b> em laranja: o plugin está na sessão, mas não existe neste computador (ou você está no Android). O som passa direto e as configurações dele ficam guardadas.</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h1 id="c6"><span class="num">6</span>Plugins: colocar, abrir, ligar e desligar</h1>
+<h2>Colocar um plugin</h2>
+<p>Clique num quadrado com <b>+</b>. Abre a <b>lista de plugins</b>:</p>
+<figure><img src="img/04-picker.png"><figcaption>A lista de plugins, separada por tipo. À direita, a foto do plugin sob o mouse.</figcaption></figure>
+<ul>
+  <li><b>Busca</b>: digite parte do nome, do fabricante ou do tipo. Ex.: "ssl", "waves", "reverb".</li>
+  <li><b>Todos / Mono / Estéreo</b>: esconde a versão que você não precisa do mesmo plugin ("C6 Mono" e "C6 Stereo"). Começa no formato do canal.</li>
+  <li><b>Seções</b> (Dinâmica, EQ, Reverb...): clique no título da seção para fechar ou abrir.</li>
+  <li><b>Estrela</b>: clique na estrela à esquerda (ou com o botão direito na linha) para marcar como <b>favorito</b>. Favoritos aparecem primeiro.</li>
+  <li><b>Teclado</b>: <span class="key">&uarr;</span> <span class="key">&darr;</span> para andar e <span class="key">Enter</span> para escolher; <span class="key">Esc</span> fecha.</li>
+</ul>
+<figure><img src="img/05-picker-busca.png"><figcaption>Buscando "ssl".</figcaption></figure>
+<h3>Ordenar pelas colunas</h3>
+<p>Clique em <b>NOME</b>, <b>TIPO</b>, <b>LATÊNCIA</b> ou <b>FABRICANTE</b> para ordenar a lista. Clique de novo para inverter. A setinha azul mostra a ordem.</p>
+<figure><img src="img/06-picker-latencia.png"><figcaption>Ordenado por latência, do maior atraso para o menor.</figcaption></figure>
+<div class="box tip"><span class="t">Latência estimada</span>O número em laranja é o atraso que o plugin adiciona. Para shows, prefira plugins com <b>0 ms</b> ou poucos milissegundos. Plugins de restauração e "lookahead" (como alguns limitadores) podem ter dezenas ou centenas de ms.</div>
+
+<h2>Os plugins que já vêm no LiveRig</h2>
+<p>O LiveRig tem <b>6 plugins próprios</b>, gratuitos e de código aberto, <b>dentro do próprio programa</b>: não precisa instalar nada nem procurar plugins. Eles aparecem na lista com o fabricante <b>LiveRig</b> e funcionam igual no computador e no Android.</p>
+<table>
+  <tr><th>Plugin</th><th>O que faz</th></tr>
+  <tr><td><b>LiveRig EQ7</b></td><td>Equalizador de 7 bandas, com <b>filtro passa-altas (HPF)</b> e <b>passa-baixas (LPF)</b> de 12, 24, 36 ou 48 dB por oitava. A banda 1 pode virar um <b>passa-altas</b> e a banda 7 um <b>passa-baixas</b>, com a mesma inclinação.</td></tr>
+  <tr><td><b>LiveRig GEQ31</b></td><td>Equalizador gráfico de 31 bandas (20 Hz a 20 kHz), <b>±30 dB</b> por banda, com o <b>analisador atrás dos faders</b> e a banda mais alta <b>acesa em vermelho</b> (ótimo para tirar microfonia do PA e do retorno).</td></tr>
+  <tr><td><b>LiveRig Comp</b></td><td>Compressor: threshold, ratio, attack, release, knee, makeup e mix, com <b>sidechain</b> (de si mesmo ou de outro canal).</td></tr>
+  <tr><td><b>LiveRig Gate</b></td><td>Gate (corta o som abaixo de um nível), com <b>sidechain</b>: ele pode abrir pelo próprio som ou pelo som de outro canal.</td></tr>
+  <tr><td><b>LiveRig DeFeedback</b></td><td><b>Supressor automático de microfonia</b>: acha a frequência que começa a apitar e corta só ela, com filtros bem estreitos (até 24), sem atraso nenhum.</td></tr>
+  <tr><td><b>LiveRig Denoise</b></td><td><b>Redução de ruído para voz</b> (RNNoise): tira ruído de fundo constante (ar-condicionado, chiado, zumbido) e pode calar tudo o que não for voz.</td></tr>
+</table>
+<p>Cada um tem o seu <b>painel</b>, no mesmo estilo dos plugins analógicos (capítulo 17): botões, faders, chaves e medidores, num painel de metal escovado.</p>
+<ul>
+  <li><b>LiveRig EQ7</b>: uma <b>curva grande</b> do equalizador com uma <b>bolinha colorida por banda</b>, com o analisador (RTA) atrás. Arraste a bolinha: para os lados muda a frequência, para cima/baixo o ganho. Dois cliques voltam o ganho a 0 dB. Embaixo há <b>um só conjunto de botões</b> (Gain, Frequency, Q) para a banda escolhida: toque numa bolinha ou num dos botões <b>Low, 2-6, High, HPF, LPF</b>. Nas bandas <b>Low</b> e <b>High</b>, o botão <b>Type</b> troca entre <b>Shelf</b> e <b>HPF</b>/<b>LPF</b>; como filtro, o terceiro botão vira a inclinação (dB/oct).</li>
+  <li><b>LiveRig GEQ31</b>: <b>31 faders</b> de -30 a +30 dB, com o espectro do som desenhado <b>atrás deles</b>. O fader da banda mais forte <b>acende em vermelho</b>: para tirar microfonia, aumente o volume até apitar e abaixe o fader vermelho. No celular em pé, os faders ficam em 3 fileiras (10, 10 e 11).</li>
+  <li><b>LiveRig Comp</b>: o gráfico de redução mostra também o <b>threshold</b> (linha tracejada) e o <b>knee</b> (a faixa em volta dela).</li>
+  <li><b>LiveRig Gate</b>: o gráfico mostra o <b>threshold</b> e o <b>range</b> (o quanto o gate fecha).</li>
+  <li><b>LiveRig DeFeedback</b>: o analisador mostra cada filtro aplicado (uma linha vermelha, com a frequência). <b>Sensitivity</b> ajusta o quanto ele desconfia; <b>Depth / Step</b> e <b>Max Depth</b>, o quanto cada filtro corta; <b>Mode</b>: <b>Auto</b> (procura sozinho), <b>Travar</b> (mantém os filtros, não cria novos) e <b>Limpar</b> (apaga todos).</li>
+  <li><b>LiveRig Denoise</b>: <b>VAD Threshold</b> cala o que tiver menos chance de ser voz do que esse valor (comece em 50%; Off = nunca cala). <b>VAD Grace</b> mantém o som aberto um pouco depois da voz parar (o fim das palavras não é cortado). <b>Retro Grace</b> abre um pouco antes da voz começar, mas <b>acrescenta essa latência</b>: ao vivo, deixe em 0. <b>Mix</b> devolve um pouco do som original. Latência: 10 ms.</li>
+</ul>
+<figure><img src="img/analog/EQ7.png"><figcaption>O LiveRig EQ7: a curva com o analisador atrás; embaixo, as bandas e os botões.</figcaption></figure>
+<figure><img src="img/analog/GEQ31.png"><figcaption>O LiveRig GEQ31: o espectro atrás dos faders e a banda mais forte em vermelho.</figcaption></figure>
+<figure><img src="img/analog/DeFeedback.png"><figcaption>O LiveRig DeFeedback: o analisador com os filtros marcados e a profundidade ao longo do tempo.</figcaption></figure>
+<figure><img src="img/analog/Denoise.png"><figcaption>O LiveRig Denoise: quando ele cala o som (com a entrada ao fundo) e os quatro ajustes.</figcaption></figure>
+<div class="box tip"><span class="t">E mais 31: os plugins analógicos</span>O LiveRig também traz <b>21 plugins no estilo de equipamentos clássicos de estúdio</b> e <b>10 reverbs clássicos</b> (os nomes começam com <b>LR</b>), cada um com o seu painel. Veja o capítulo 17.</div>
+
+<h2>Abrir a tela do plugin</h2>
+<p>Clique no cartão do plugin. A tela dele abre no meio do LiveRig. Para fechar: clique no <b>X</b> no canto de cima, aperte <span class="key">Esc</span> ou clique fora dela.</p>
+<figure><img src="img/editor.png"><figcaption>A tela de um plugin aberta dentro do LiveRig.</figcaption></figure>
+
+<h2>Mix: misturar o som com e sem o plugin</h2>
+<p>Embaixo da tela de <b>qualquer</b> plugin fica a barra <b>Mix</b>. Ela mistura o som original (seco) com o som do plugin:</p>
+<ul>
+  <li><b>100%</b> (padrão): só o som do plugin.</li>
+  <li><b>0%</b>: só o som original, como se o plugin estivesse desligado.</li>
+  <li>No meio: os dois juntos. Ex.: um compressor em 50% é a famosa <b>compressão paralela</b>.</li>
+</ul>
+<p>O LiveRig acerta o atraso do som seco com a latência do plugin, então a mistura não fica "embolada". Dois cliques na barra voltam para 100%. O cartão mostra <b>Mix NN%</b> quando não está em 100%.</p>
+<figure><img src="img/27-plugin-mix.png"><figcaption>A tela de um plugin com a barra Mix embaixo.</figcaption></figure>
+
+<h2>Sidechain: um plugin "ouvindo" outro canal</h2>
+<p>Plugins com entrada de <b>sidechain</b> (o LiveRig Gate, o LiveRig Comp, muitos compressores e gates VST3) podem reagir ao som de <b>outro canal</b>. Ex.: o gate da caixa de baixo abre quando a caixa de cima toca.</p>
+<ol class="steps">
+  <li>Botão direito no cartão do plugin &gt; <b>Sidechain (chave de outro canal)</b>.</li>
+  <li>Escolha o canal. <b>Nenhum (o próprio sinal)</b> volta ao normal.</li>
+</ol>
+<p>O cartão mostra <b>SC: nome do canal</b> embaixo, à direita. No LiveRig Gate e no LiveRig Comp, o ajuste da chave (<b>Key Source</b> / <b>Sidechain</b>) muda sozinho para externo.</p>
+<figure class="half"><img src="img/28-menu-sidechain.png"><figcaption>Escolhendo o canal do sidechain.</figcaption></figure>
+
+<h2>Ligar e desligar (bypass)</h2>
+<p>Clique no <b>botão redondo</b> no canto do cartão. Desligado = som passa sem o efeito.</p>
+
+<h2>Mover, trocar e remover</h2>
+<ul>
+  <li><b>Mover</b>: arraste o cartão para outro lugar (do mesmo canal ou de outro).</li>
+  <li><b>Trocar</b>: botão direito no cartão &gt; <b>Substituir...</b></li>
+  <li><b>Remover</b>: botão direito no cartão &gt; <b>Remover</b>.</li>
+</ul>
+<figure class="half"><img src="img/09-menu-insert.png"><figcaption>O menu de um plugin (botão direito no cartão).</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h1 id="c7"><span class="num">7</span>Entradas e saídas (roteamento)</h1>
+<h2>Canal mono (o mais comum)</h2>
+<p>Um microfone = um canal mono. Clique em <span class="btn">IN</span> e escolha a entrada da interface; clique em <span class="btn">OUT</span> e escolha a saída.</p>
+<figure class="half"><img src="img/10-menu-entrada.png"><figcaption>Escolhendo a entrada de um canal.</figcaption></figure>
+<h2>Canal estéreo (ST)</h2>
+<p>Para teclado, playback, overheads: clique em <span class="btn">ST</span>. Agora <span class="btn">IN</span> e <span class="btn">OUT</span> têm <b>Esquerda</b> e <b>Direita</b>, e você escolhe cada lado separado (pode ser 1 e 9, por exemplo).</p>
+<h2>Mono para 2 saídas</h2>
+<p>Num canal mono, clique em <span class="btn">OUT</span> &gt; <b>Mono para 2 OUT (L/R)</b>. A voz continua mono na entrada, mas sai em duas saídas (útil quando o último plugin é um reverb ou delay estéreo).</p>
+<figure class="half"><img src="img/11-menu-saida.png"><figcaption>O menu de saída de um canal.</figcaption></figure>
+<h2>A matriz (botão I/O)</h2>
+<p>Mostra tudo de uma vez: canais nas linhas, entradas ou saídas da interface nas colunas. Use as abas <b>IN</b> e <b>OUT</b>.</p>
+<ul>
+  <li>Clique num quadrinho para ligar; clique de novo para desligar.</li>
+  <li>Em canais estéreo: <b>botão esquerdo</b> = lado esquerdo (L), <b>botão direito</b> = lado direito (R).</li>
+</ul>
+<figure><img src="img/13-matriz-in.png"><figcaption>Matriz de entradas.</figcaption></figure>
+<figure><img src="img/14-matriz-out.png"><figcaption>Matriz de saídas.</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h1 id="c8"><span class="num">8</span>Nomes, cores e ordem dos canais</h1>
+<h2>Renomear</h2>
+<p>Dê <b>dois cliques no nome</b> do canal, digite e aperte <span class="key">Enter</span>. O texto fica marcado em azul enquanto você edita.</p>
+<figure class="half"><img src="img/12-renomear.png"><figcaption>Renomeando um canal.</figcaption></figure>
+<h2>Cor</h2>
+<p>Dê <b>dois cliques no número colorido</b> do canal (ou botão direito &gt; <b>Escolher cor...</b>) e clique numa das 16 cores. <b>Sem cor</b> volta ao padrão.</p>
+<figure class="half"><img src="img/08-cores.png"><figcaption>As 16 cores.</figcaption></figure>
+<h2>Ordem</h2>
+<p>Arraste o <b>número</b> (ou o nome) do canal para cima ou para baixo. Uma linha azul mostra onde ele vai ficar.</p>
+<h2>O menu do canal</h2>
+<p>Botão direito no cartão do canal:</p>
+<figure class="half"><img src="img/07-menu-canal.png"><figcaption>Menu do canal. No topo, a latência total do canal.</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h1 id="c9"><span class="num">9</span>O Mixer</h1>
+<p>Clique em <span class="btn">Mixer</span> (ou <span class="key">Ctrl</span>+<span class="key">M</span>). Cada canal vira uma <b>faixa vertical</b>, lado a lado, como numa mesa de som. Se houver muitos canais, role para os lados.</p>
+<figure><img src="img/19-mixer.png"><figcaption>A visão de Mixer.</figcaption></figure>
+<ol class="legend">
+  <li><b>Faixa colorida com número</b> e o <b>nome</b>: clique para selecionar; dois cliques no número para a cor; dois cliques no nome para renomear.</li>
+  <li><b>Plugins</b> (a parte de cima, 60% da faixa, até 10 de cada vez): a foto do plugin com o nome numa faixa preta. Clique para abrir; no <b>+</b> (só um, depois do último plugin) para colocar um plugin; bolinha azul liga/desliga. Se o canal tiver mais plugins do que cabem, gire a rodinha do mouse em cima deles (ou arraste um quadrado vazio para cima/baixo) para rolar só aquela coluna.</li>
+  <li><b>Fader</b>: arraste o quadrado para cima/baixo (de -inf até +12 dB). <span class="key">Shift</span> = movimento fino. Dois cliques = 0 dB. Rodinha do mouse também funciona.</li>
+  <li><b>Medidor</b>: o volume que sai do canal (depois do fader). A linha marca 0 dBFS; acima dela fica vermelho.</li>
+  <li><b>Valor em dB</b> e o botão <span class="btn">M</span> (mudo).</li>
+</ol>
+
+<!-- ===================================================================== -->
+<h1 id="c10"><span class="num">10</span>Selecionar vários canais</h1>
+<p>Selecionar vários canais deixa você mexer em todos <b>de uma vez</b>.</p>
+<table>
+  <tr><th>Para...</th><th>Faça</th></tr>
+  <tr><td>Selecionar um canal</td><td>Clique no nome ou no número</td></tr>
+  <tr><td>Selecionar um intervalo</td><td><span class="key">Shift</span> + clique em outro canal</td></tr>
+  <tr><td>Adicionar ou tirar um canal</td><td><span class="key">Ctrl</span> + clique</td></tr>
+  <tr><td>Limpar a seleção</td><td><span class="key">Esc</span></td></tr>
+  <tr><td>Selecionar todos</td><td>Botão direito no canal &gt; Selecionar todos os canais</td></tr>
+</table>
+<figure><img src="img/17-selecao.png"><figcaption>Quatro canais selecionados (contorno azul).</figcaption></figure>
+<p>Com vários selecionados, fazer qualquer uma destas coisas em <b>um deles</b> vale para <b>todos</b>:</p>
+<ul>
+  <li>Mover o <b>fader</b> ou o ganho (todos andam juntos, mantendo a diferença entre eles).</li>
+  <li><b>Mudo</b>, <b>bypass</b> de um plugin (no mesmo lugar em todos).</li>
+  <li><b>Colocar um plugin</b>: ele entra no mesmo lugar em todos os canais selecionados.</li>
+  <li><b>Remover</b> um plugin ou todos os plugins.</li>
+  <li><b>Carregar uma chain</b>.</li>
+</ul>
+<figure><img src="img/18-mixer-selecao.png"><figcaption>A seleção também aparece no Mixer.</figcaption></figure>
+<div class="box warn"><span class="t">Cuidado</span>Ao colocar um plugin com vários canais selecionados, se algum deles já tiver um plugin naquele lugar, ele é <b>substituído</b>.</div>
+
+<!-- ===================================================================== -->
+<h1 id="c11"><span class="num">11</span>Presets e Chains</h1>
+<h2>Presets (um plugin)</h2>
+<p>Um <b>preset</b> guarda os ajustes de <b>um plugin</b>. Funcionam em qualquer plugin, mesmo que o fabricante não tenha sistema de presets.</p>
+<ul>
+  <li><b>Salvar</b>: botão direito no cartão &gt; <b>Salvar preset...</b> &gt; digite o nome.</li>
+  <li><b>Usar</b>: botão direito &gt; <b>Carregar preset</b> &gt; escolha.</li>
+  <li><b>Apagar</b>: botão direito &gt; <b>Excluir preset</b>.</li>
+</ul>
+<h2>Chains (um canal inteiro)</h2>
+<p>Uma <b>chain</b> (cadeia) guarda <b>todos os plugins de um canal</b>, com todos os ajustes. Ex.: a sua "Voz principal" com EQ, compressor, de-esser e reverb.</p>
+<ul>
+  <li><b>Salvar</b>: botão direito no canal &gt; <b>Salvar chain...</b> &gt; digite o nome.</li>
+  <li><b>Usar num canal</b>: botão direito no canal &gt; <b>Carregar chain...</b></li>
+  <li><b>Criar um canal novo com a chain</b>: botão <span class="btn">Chains</span> no alto.</li>
+</ul>
+<figure class="half"><img src="img/16-salvar-chain.png"><figcaption>Dando nome a uma chain.</figcaption></figure>
+<figure><img src="img/15-chains.png"><figcaption>As chains salvas, com a prévia dos plugins de cada uma.</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h1 id="c12"><span class="num">12</span>Sessões: salvar e abrir o show</h1>
+<p>Uma <b>sessão</b> é o show inteiro: canais, nomes, cores, entradas, saídas, plugins e todos os ajustes.</p>
+<figure class="half"><img src="img/20-menu-sessao.png"><figcaption>O menu Sessão.</figcaption></figure>
+<table>
+  <tr><th>Item</th><th>O que faz</th><th>Atalho</th></tr>
+  <tr><td>Nova sessão</td><td>Começa do zero</td><td><span class="key">Ctrl</span>+<span class="key">N</span></td></tr>
+  <tr><td>Abrir...</td><td>Abre uma sessão salva</td><td><span class="key">Ctrl</span>+<span class="key">O</span></td></tr>
+  <tr><td>Abrir recente</td><td>As 10 últimas sessões</td><td></td></tr>
+  <tr><td>Salvar</td><td>Salva por cima</td><td><span class="key">Ctrl</span>+<span class="key">S</span></td></tr>
+  <tr><td>Salvar como...</td><td>Salva com outro nome</td><td><span class="key">Ctrl</span>+<span class="key">Shift</span>+<span class="key">S</span></td></tr>
+  <tr><td>Mostrar pasta de sessões</td><td>Abre a pasta no Windows</td><td></td></tr>
+  <tr><td>Enviar para Android...</td><td>Copia para o celular (capítulo 15)</td><td></td></tr>
+</table>
+<p>Antes de trocar de sessão, o LiveRig pergunta se você quer salvar a atual:</p>
+<figure class="half"><img src="img/26-salvar-antes.png"><figcaption>Salvar antes de fechar?</figcaption></figure>
+<div class="box tip"><span class="t">Salvamento automático</span>Mesmo sem salvar, o LiveRig guarda o estado atual quando fecha e o abre de volta na próxima vez.</div>
+<h2>Excluir um canal</h2>
+<p>Botão direito no canal &gt; <b>Excluir canal...</b>. Se ele tiver plugins, o LiveRig pede confirmação.</p>
+<figure class="half"><img src="img/25-excluir-canal.png"><figcaption>Confirmação antes de excluir.</figcaption></figure>
+
+<!-- ===================================================================== -->
+<h1 id="c13"><span class="num">13</span>Plugins: pastas, busca e imagens</h1>
+<p>No botão <span class="btn">Plugins</span>:</p>
+<ul>
+  <li><b>PASTAS VST3</b>: onde o LiveRig procura plugins. <span class="btn">Adicionar pasta...</span> inclui uma pasta; o <b>&times;</b> tira. Pasta em laranja = não existe mais.</li>
+  <li><span class="btn blue">Procurar novos plugins</span>: procura só o que ainda não está na lista (rápido).</li>
+  <li><span class="btn">Reescanear tudo</span>: verifica todos os plugins de novo (use depois de atualizar plugins). Plugins que foram desinstalados saem da lista.</li>
+  <li><span class="btn">Lista completa...</span>: a lista técnica de todos os plugins.</li>
+</ul>
+<h2>Fotos e latência dos plugins</h2>
+<p>As fotos nos cartões e a latência na lista vêm de abrir cada plugin uma vez.</p>
+<ul>
+  <li><span class="btn blue">Abrir só os que faltam</span>: abre apenas os plugins sem foto ou sem latência.</li>
+  <li><span class="btn">Abrir todos</span>: abre todos de novo e tira fotos novas.</li>
+</ul>
+<p>Durante a captura, cada plugin abre num <b>canal temporário sem entrada nem saída</b>; o resto do show continua tocando. <span class="key">Esc</span> ou um clique em qualquer lugar <b>para</b> a captura.</p>
+<div class="box warn"><span class="t">Se um plugin travar o programa</span>Abra o LiveRig de novo e rode a captura outra vez: o plugin que travou é pulado automaticamente.</div>
+
+<!-- ===================================================================== -->
+<h1 id="c14"><span class="num">14</span>Áudio pela rede: AES67 e Dante</h1>
+<div class="box warn"><span class="t">Recurso experimental</span>O áudio pela rede funciona, mas ainda está em fase de testes. Teste bem antes de usar num show.</div>
+<p><b>AES67</b> é um padrão aberto para mandar áudio pelo cabo de rede. Muitos equipamentos <b>Dante</b> também falam AES67 quando esse modo é ligado. O LiveRig usa AES67 sem precisar de nenhum programa extra.</p>
+<h2>Ligar o Dante no modo AES67</h2>
+<ol class="steps">
+  <li>No computador com o <b>Dante Controller</b>, dê dois cliques no equipamento Dante.</li>
+  <li>Na aba <b>AES67 Config</b>, marque <b>AES67 Mode: Enabled</b> e reinicie o equipamento quando pedir.</li>
+  <li>Crie um <b>fluxo multicast AES67</b> com os canais que quer mandar para o LiveRig (Dante Controller &gt; Device &gt; Create Multicast Flow &gt; marque AES67).</li>
+</ol>
+<h2>No LiveRig</h2>
+<ol class="steps">
+  <li>Ligue o computador (ou o celular, com um adaptador USB de rede) na <b>mesma rede</b> do Dante.</li>
+  <li>Clique em <span class="btn">Áudio</span> &gt; Tipo de dispositivo: <b>AES67 (rede)</b>.</li>
+  <li>Em Dispositivo, escolha a placa de rede (<b>AES67 - 192.168...</b>).</li>
+  <li>As <b>entradas</b> são os fluxos encontrados na rede. Os equipamentos anunciam os fluxos a cada 30 segundos: se não aparecerem, espere um pouco e escolha o dispositivo de novo.</li>
+  <li>As <b>saídas</b> são <b>AES67 OUT 1 a 32</b>, enviadas em fluxos de 8 canais chamados <b>LiveRig &lt;nome do computador&gt; 1-8</b>, 9-16... Eles aparecem no Dante Controller para você assinar.</li>
+</ol>
+<div class="box tip"><span class="t">Relógio (sincronia)</span>O LiveRig segue o relógio dos fluxos que recebe. Para <b>mandar</b> áudio de volta para o Dante, <b>receba pelo menos um fluxo do Dante</b>: assim o LiveRig acerta o relógio dos fluxos que envia. Use buffer de 240 amostras (5 ms) ou mais.</div>
+<div class="box stop"><span class="t">E o Dante "de verdade" (Dante Virtual Soundcard)?</span>O Dante original é fechado e não existe para Android. Existe um projeto aberto não oficial (Inferno), mas ele só roda em Linux com permissões de administrador (root), o que um celular comum não permite. Por isso o LiveRig usa o modo AES67.</div>
+
+<!-- ===================================================================== -->
+<h1 id="c15"><span class="num">15</span>LiveRig no Android</h1>
+<div class="box warn"><span class="t">Versão de testes</span>A versão Android é nova e experimental.</div>
+<h2>O que funciona no Android</h2>
+<ul>
+  <li>O mesmo Rack, Mixer, seleção, cores, sessões e chains.</li>
+  <li><b>Interface de áudio USB</b> (ligada com cabo/adaptador OTG). Quantos canais aparecem depende da interface e do celular.</li>
+  <li><b>USB (direto)</b>: o LiveRig fala direto com a interface, <b>sem o limite de canais do Android</b> (8 ou 24). Funciona com mesas e interfaces USB Audio 2.0: Soundcraft Ui24R, Behringer X32 (X-USB, X-LIVE), WING, Midas e Klark Teknik DN32, Allen &amp; Heath SQ, PreSonus StudioLive (Série III, SE, AR), PreSonus e Fender Quantum, Studio, AudioBox e Revelator. Escolha <b>USB (direto)</b> em Áudio &gt; Tipo; na primeira vez, o Android pede permissão: aceite e abra de novo.</li>
+  <li><b>Gravar</b> as entradas (capítulo 18) e o <b>Teste de carga</b> (capítulo 19), no <span class="btn">Menu</span>.</li>
+  <li>A <b>tela fica sempre ligada</b> e o celular não dorme enquanto o LiveRig está aberto, para o áudio nunca falhar.</li>
+  <li><b>AES67 / Dante em modo AES67</b>, com um adaptador USB de rede (capítulo 14).</li>
+</ul>
+<h2>A tela no celular</h2>
+<p>Num celular (ou numa janela pequena), o LiveRig muda a tela para ficar legível com o dedo:</p>
+<ul>
+  <li><b>Sempre em pé</b> (retrato). A barra de cima do Android fica na cor do LiveRig.</li>
+  <li>Cada canal ocupa <b>duas linhas</b>: o cartão do canal em cima e, embaixo, <b>3 plugins</b> em cartões em pé, com a foto inteira do plugin.</li>
+  <li><b>Gestos no Rack</b>:
+    <ul>
+      <li><b>Deslize para cima/baixo</b> em qualquer lugar: rola os canais. Solte rápido e a lista continua deslizando e para sozinha; um toque a faz parar.</li>
+      <li><b>Deslize para os lados</b> sobre os plugins de um canal: rola só aquele canal (também desliza e para sozinho).</li>
+      <li><b>Toque</b>: abre o plugin, o + abre a lista, IN/OUT abrem o menu, a bolinha liga/desliga.</li>
+      <li><b>Toque e segure</b> um plugin ou o nome do canal: ele acende. <b>Solte</b> para abrir o menu dele, ou <b>arraste</b> sem soltar para mudar de lugar.</li>
+    </ul>
+  </li>
+  <li>Os botões de cima viram um só: <span class="btn">Menu</span> (Adicionar canais, Chains, Áudio, Plugins, Sessão, Rotear 1:1, I/O, Gravar e Teste de carga).</li>
+  <li><b>Só o Rack</b>: no celular não há a visão de Mixer.</li>
+  <li><b>O teclado nunca aparece.</b> Não há caixas de busca. Para dar nome a um canal, número de canais, nome de chain ou preset, o LiveRig mostra uma <b>lista de botões</b> para tocar (Kick In, Snare Top, Lead Vocal...; 1, 2, 4, 8...).</li>
+  <li>A lista de plugins vira <b>cartões em pé com a foto de cada plugin</b>, separados por tipo. Deslize para rolar (as fotos aparecem logo depois, sem travar a rolagem), toque num cartão para escolher, toque na <b>estrela</b> para marcar como favorito e no título de uma seção para recolher.</li>
+  <li>A tela de um plugin ocupa <b>a tela inteira</b>, com o painel arrumado para o celular: botões e faders maiores, para o dedo. A barra <b>Mix</b> fica pequena, na barra do título, ao lado do X.</li>
+  <li>O desenho usa a <b>placa de vídeo</b> do celular (OpenGL), para rolar sem engasgos. Todas as listas (plugins, chains, configurações) rolam com o dedo e continuam deslizando.</li>
+  <li><b>Configurações de áudio</b> com botões grandes: Tipo, Saída, Entrada, Taxa, Buffer e Canais. Toque num deles para escolher numa grade; o buffer mostra os tamanhos úteis, todos de uma vez.</li>
+</ul>
+<figure class="pair"><img src="img/phone-03-rack.png"><img src="img/phone-04-picker.png"><figcaption>O Rack no celular (cada canal com 3 plugins embaixo) e a lista de plugins em cartões, estrela = favorito.</figcaption></figure>
+<figure class="pair"><img src="img/phone-02-quantos.png"><img src="img/phone-27-plugin.png"><figcaption>Sem teclado: o número de canais é escolhido tocando num botão. Um plugin aberto ocupa a tela inteira.</figcaption></figure>
+<figure class="pair"><img src="img/phone-21-audio.png"><img src="img/phone-21b-buffer.png"><figcaption>As configurações de áudio: um botão grande por item; o buffer mostra os tamanhos úteis, todos de uma vez.</figcaption></figure>
+<h2>Plugins no Android</h2>
+<p>Os <b>37 plugins do LiveRig</b> (EQ7, GEQ31, Comp, Gate, DeFeedback, Denoise, os 21 analógicos e os 10 reverbs, capítulos 6 e 17) já vêm dentro do app; os analógicos mostram o mesmo painel do computador, ajustado ao tamanho da tela. Toque num <b>+</b> e escolha; os cartões mostram <b>só os plugins que funcionam no celular</b>. Todos abrem com o seu <b>painel</b>, com a barra <b>Mix</b> embaixo.</p>
+<div class="box tip"><span class="t">A sessão vai e volta</span>Se você usar os plugins do LiveRig no computador e mandar a sessão para o celular (ou o contrário), <b>eles abrem com os mesmos ajustes</b> nos dois lugares, incluindo Mix e sidechain.</div>
+<h2>O que NÃO funciona: plugins de Windows</h2>
+<div class="box stop"><span class="t">Leia com atenção</span>Os outros plugins VST3 do seu computador são <b>programas de Windows</b>. O celular usa outro tipo de processador (ARM) e outro sistema, então <b>eles não rodam no Android</b>, nem os gratuitos. Plugins com licença (iLok, Waves, UAD, ativação online) também nunca funcionariam fora do computador onde estão ativados.<br><br>No Android, esses plugins da sua sessão aparecem como <b>OFFLINE</b>: o som passa direto e as configurações deles ficam guardadas. Quando a sessão voltar para o computador, tudo volta a funcionar.<br><br>Plugins VST3 de <b>código aberto</b> podem ser compilados para Android e carregados pelo LiveRig (veja o README do projeto, seção "VST3 on Android").</div>
+<h2>Instalar o app</h2>
+<ol class="steps">
+  <li>No GitHub, baixe <b>LiveRigHost-(versão)-android.apk</b> no celular.</li>
+  <li>Toque no arquivo. Se o Android pedir, permita <b>instalar apps desta fonte</b>.</li>
+  <li>Abra o LiveRig e permita o acesso ao <b>microfone</b> (é assim que o Android chama o acesso às entradas de áudio).</li>
+</ol>
+<h2>Mandar o seu show do computador para o celular</h2>
+<ol class="steps">
+  <li>No celular: <b>Configurações</b> &gt; <b>Sobre o telefone</b> &gt; toque <b>7 vezes</b> em <b>Número da versão</b>. Volte, entre em <b>Opções do desenvolvedor</b> e ligue <b>Depuração USB</b>.</li>
+  <li>Abra o LiveRig no celular uma vez e feche.</li>
+  <li>Ligue o celular no computador com o cabo USB e aceite a mensagem <b>"Permitir depuração USB?"</b> no celular.</li>
+  <li>No computador: <span class="btn">Sessão</span> &gt; <b>Enviar para Android...</b></li>
+  <li>Marque o que quer enviar e clique em <span class="btn blue">Enviar</span>.</li>
+</ol>
+<figure><img src="img/24-android.png"><figcaption>Enviar para Android: aparelho, o que enviar e o aviso sobre plugins.</figcaption></figure>
+<p class="small">O envio usa o programa <b>adb</b> (Android Platform Tools). Se o LiveRig disser que não encontrou o adb, instale as Platform Tools do site do Android e tente de novo.</p>
+
+<!-- ===================================================================== -->
+<h1 id="c16"><span class="num">16</span>Sobre, doação e licenças</h1>
+<p>O botão <span class="btn">i</span> mostra a versão, informações do computador, os atalhos, a doação por Pix, o Instagram do autor e as bibliotecas de código aberto usadas.</p>
+<figure><img src="img/23-sobre.png"><figcaption>A janela Sobre.</figcaption></figure>
+<div class="box tip"><span class="t">Apoie o projeto</span>O LiveRig Host é gratuito. Se ele te ajuda nos shows, considere uma doação via Pix: <b>pix@lucas-audio.online</b>. Instagram: <b>@lucas.silva.audio</b>.</div>
+
+<!-- ===================================================================== -->
+<h1 id="cA"><span class="num">17</span>Os plugins analógicos e os reverbs clássicos</h1>
+<p>O LiveRig traz <b>21 plugins inspirados em equipamentos clássicos de estúdio</b>: compressores, equalizadores, pré-amplificadores, fita, placa, eco e mola. Eles vêm <b>dentro do programa</b> (no computador e no Android), não precisam de instalação nem de licença, e aparecem na lista com o fabricante <b>LiveRig</b> e o nome começando com <b>LR</b>.</p>
+<div class="box warn"><span class="t">Inspirados, não cópias</span>Cada um segue os <b>controles, as faixas de ajuste e o comportamento</b> do aparelho original (tempos de ataque e soltura, curvas, saturação), com um painel desenhado pelo LiveRig no mesmo estilo. Os nomes e logotipos das marcas originais não são usados: são plugins próprios do LiveRig.</div>
+<figure><img src="img/29-picker-liverig.png"><figcaption>Busque "LiveRig" na lista para ver todos os plugins do LiveRig, separados por tipo.</figcaption></figure>
+<p>Todos aparecem como <b>módulos da série 500</b>: um painel em pé, cada um na cor do original, com textura de metal riscado, parafusos e o VU com luz âmbar. Os reverbs digitais mostram o programa e o tempo num <b>visor de pontos</b>, como os de verdade.</p>
+<h2>Como usar o painel</h2>
+<ul>
+  <li><b>Botões giratórios</b>: clique e arraste <b>para cima/baixo</b>. Segure <span class="key">Shift</span> para ajuste fino. A rodinha do mouse também funciona. <b>Dois cliques</b> voltam ao valor inicial. Enquanto você arrasta, um balão mostra o valor.</li>
+  <li><b>Chaves (alavancas)</b>: clique na metade de cima para subir, na de baixo para descer.</li>
+  <li><b>Botões</b> (como os de Ratio): clique no que quiser; o aceso é o que está valendo.</li>
+  <li><b>Faders</b> (nos aparelhos que tinham, como os reverbs digitais e o Console E): arraste para cima/baixo (ou para os lados, no fader deitado). Não precisa acertar em cima: dá para pegar ao lado dele.</li>
+  <li><b>VU e LEDs</b>: mostram a <b>redução de ganho</b> (quanto o compressor está segurando) ou o nível de saída, conforme a chave do medidor.</li>
+  <li>A barra <b>Mix</b> embaixo funciona em todos eles (compressão paralela, por exemplo).</li>
+  <li>No celular, o painel se rearruma para a tela: botões e faders maiores, tudo centralizado, sem cortar nada.</li>
+</ul>
+<figure><img src="img/30-painel-opto.png"><figcaption>O LR Opto Leveler aberto no LiveRig, com a barra Mix.</figcaption></figure>
+<h2 style="page-break-before:always">Os 21 plugins</h2>
+<table>
+  <tr><th>Plugin</th><th>Tipo</th><th>Inspirado em</th><th>Controles</th></tr>
+  <tr><td><b>LR Opto Leveler</b></td><td>Dinâmica</td><td>o clássico nivelador óptico valvulado</td><td>Gain, Peak Reduction, Compress/Limit, HF Emph., medidor (GR, +10, +4)</td></tr>
+  <tr><td><b>LR FET 76</b></td><td>Dinâmica</td><td>o limitador FET clássico</td><td>Input, Output, Attack e Release (1-7, 7 = mais rápido), Ratio 4/8/12/20/ALL</td></tr>
+  <tr><td><b>LR VariMu 670</b></td><td>Dinâmica</td><td>o limitador valvulado variable-mu estéreo</td><td>Input Gain, Threshold, DC Threshold, Time Constant 1-6, AGC (Left/Right ou Lat/Vert)</td></tr>
+  <tr><td><b>LR VariMu Master</b></td><td>Dinâmica</td><td>o compressor valvulado de masterização</td><td>Input, Threshold, Attack, Recovery, Output, Comp/Limit, HP SC, Link/Dual</td></tr>
+  <tr><td><b>LR Bus G</b></td><td>Dinâmica</td><td>o compressor de barramento de console</td><td>Threshold, Ratio 2/4/10, Attack, Release (com Auto), Make Up</td></tr>
+  <tr><td><b>LR OverEasy 160</b></td><td>Dinâmica</td><td>o compressor VCA RMS</td><td>Threshold, Compression (até ∞), Output Gain, OverEasy, medidor</td></tr>
+  <tr><td><b>LR Distress</b></td><td>Dinâmica</td><td>o compressor de caráter moderno</td><td>Input, Attack, Release, Output, 8 ratios (1:1 a Nuke), Dist 2/Dist 3, Detector HP</td></tr>
+  <tr><td><b>LR Tube Leveler 100</b></td><td>Dinâmica</td><td>o nivelador valvulado</td><td>Gain, Threshold, Attack, Release, medidor</td></tr>
+  <tr><td><b>LR Bus 33</b></td><td>Dinâmica</td><td>o compressor/limitador de console britânico</td><td>Limiter (Level, Recovery, In), Compressor (Threshold, Ratio, Recovery, In), Gain</td></tr>
+  <tr><td><b>LR De-Ess 902</b></td><td>Dinâmica</td><td>o de-esser de banda dividida</td><td>Threshold, Frequency, Range, HF Only/Wideband, Listen</td></tr>
+  <tr><td><b>LR Passive EQ 1A</b></td><td>EQ</td><td>o equalizador passivo valvulado de programa</td><td>Low Freq, Boost e Atten, High Freq, Boost, Bandwidth, Atten Sel, Atten, EQ In</td></tr>
+  <tr><td><b>LR Passive Mid 5</b></td><td>EQ</td><td>o equalizador passivo de médios</td><td>Peak (baixo), Dip, Peak (alto), cada um com a sua frequência</td></tr>
+  <tr><td><b>LR British 73</b></td><td>EQ</td><td>o pré/EQ classe A britânico</td><td>Drive, High Pass, Low, Mid, 12k, EQ, Phase, Output</td></tr>
+  <tr><td><b>LR Proportional 550</b></td><td>EQ</td><td>o EQ de 3 bandas com Q proporcional</td><td>Low/Mid/High (frequência e ganho em degraus), Peak/Shelf, Filter, EQ In</td></tr>
+  <tr><td><b>LR Console E</b></td><td>EQ</td><td>o canal de console (EQ + dinâmica)</td><td>HPF, LPF, HF/HMF/LMF/LF (com Q e Bell), Ratio, Threshold, Release, Attack, Output</td></tr>
+  <tr><td><b>LR Tube Pre</b></td><td>Saturação</td><td>o pré-amplificador valvulado</td><td>Drive, Level, Low (70/100) e High (4.5k/7k/10k) em degraus de 3 dB, Input Z, Polarity</td></tr>
+  <tr><td><b>LR Tape 800</b></td><td>Saturação</td><td>o gravador de fita de 2 canais</td><td>Speed 7.5/15/30, Input, Output, Bias, Tape, Wow & Flutter, Hiss</td></tr>
+  <tr><td><b>LR Plate 140</b></td><td>Reverb</td><td>a placa de reverberação de estúdio</td><td>Decay, Pre-Delay, Damping, Low Cut, Width, Mix</td></tr>
+  <tr><td><b>LR Spring Tank</b></td><td>Reverb</td><td>o reverb de mola</td><td>Dwell, Decay, Tone, Low Cut, Mix</td></tr>
+  <tr><td><b>LR Space Tape Echo</b></td><td>Delay</td><td>o eco de fita com 3 cabeças e mola</td><td>Mode Selector 1-12, Repeat Rate, Intensity, Echo e Reverb Volume, Bass, Treble, Wow, Input</td></tr>
+  <tr><td><b>LR Riff Comp</b></td><td>Dinâmica</td><td>o compressor de guitarra de três botões</td><td>Threshold, Attack, Output; a razão, o joelho, o ganho e a soltura acompanham o Threshold, com limitador no fim</td></tr>
+</table>
+<div class="box tip"><span class="t">Dica para shows</span>Todos têm <b>latência zero</b>, menos o <b>LR Tape 800</b> (2 ms, por causa do wow &amp; flutter). Juntos, os 21 abertos ao mesmo tempo usam poucos por cento de um núcleo do processador.</div>
+<h2>Galeria</h2>
+<h3>LR Opto Leveler</h3>
+<p>Voz e baixo: suave, ataque lento e soltura em dois tempos.</p>
+<figure class="tall"><img src="img/analog/OptoLeveler.png"><figcaption>LR Opto Leveler: Gain, Peak Reduction, Compress/Limit, HF Emph., medidor (GR, +10, +4).</figcaption></figure>
+<h3>LR FET 76</h3>
+<p>Bateria, voz agressiva. ALL = todos os botões apertados: mais pesado e sujo.</p>
+<figure class="tall"><img src="img/analog/Fet76.png"><figcaption>LR FET 76: Input, Output, Attack e Release (1-7, 7 = mais rápido), Ratio 4/8/12/20/ALL.</figcaption></figure>
+<h3>LR VariMu 670</h3>
+<p>Mix e grupos: compressão que cresce com o volume. 5 e 6 = soltura que segue a música.</p>
+<figure class="tall"><img src="img/analog/VariMu670.png"><figcaption>LR VariMu 670: Input Gain, Threshold, DC Threshold, Time Constant 1-6, AGC (Left/Right ou Lat/Vert).</figcaption></figure>
+<h3>LR VariMu Master</h3>
+<p>Master e PA: cola o som com muita suavidade.</p>
+<figure class="tall"><img src="img/analog/VariMuMaster.png"><figcaption>LR VariMu Master: Input, Threshold, Attack, Recovery, Output, Comp/Limit, HP SC, Link/Dual.</figcaption></figure>
+<h3>LR Bus G</h3>
+<p>Grupos de bateria e mix: a famosa “cola”.</p>
+<figure class="tall"><img src="img/analog/BusG.png"><figcaption>LR Bus G: Threshold, Ratio 2/4/10, Attack, Release (com Auto), Make Up.</figcaption></figure>
+<h3>LR OverEasy 160</h3>
+<p>Bumbo, baixo: compressão firme e previsível.</p>
+<figure class="tall"><img src="img/analog/OverEasy160.png"><figcaption>LR OverEasy 160: Threshold, Compression (até ∞), Output Gain, OverEasy, medidor.</figcaption></figure>
+<h3>LR Distress</h3>
+<p>Bateria e room: de transparente a destruído. 1:1 = só a cor.</p>
+<figure class="tall"><img src="img/analog/Distress.png"><figcaption>LR Distress: Input, Attack, Release, Output, 8 ratios (1:1 a Nuke), Dist 2/Dist 3, Detector HP.</figcaption></figure>
+<h3>LR Tube Leveler 100</h3>
+<p>Voz e instrumentos: suave e quente.</p>
+<figure class="tall"><img src="img/analog/TubeLeveler100.png"><figcaption>LR Tube Leveler 100: Gain, Threshold, Attack, Release, medidor.</figcaption></figure>
+<h3>LR Bus 33</h3>
+<p>Barramentos e master: compressor e limitador juntos.</p>
+<figure class="tall"><img src="img/analog/Bus33.png"><figcaption>LR Bus 33: Limiter (Level, Recovery, In), Compressor (Threshold, Ratio, Recovery, In), Gain.</figcaption></figure>
+<h3>LR De-Ess 902</h3>
+<p>Voz: tira o excesso de “S”. Listen = ouvir só o que ele está pegando.</p>
+<figure class="tall"><img src="img/analog/DeEss902.png"><figcaption>LR De-Ess 902: Threshold, Frequency, Range, HF Only/Wideband, Listen.</figcaption></figure>
+<h3>LR Passive EQ 1A</h3>
+<p>Bumbo e baixo: Boost e Atten juntos no grave dão o “truque” clássico (grave forte com um buraco acima).</p>
+<figure class="tall"><img src="img/analog/PassiveEq1A.png"><figcaption>LR Passive EQ 1A: Low Freq, Boost e Atten, High Freq, Boost, Bandwidth, Atten Sel, Atten, EQ In.</figcaption></figure>
+<h3>LR Passive Mid 5</h3>
+<p>Guitarra, caixa, voz: médios musicais.</p>
+<figure class="tall"><img src="img/analog/PassiveMid5.png"><figcaption>LR Passive Mid 5: Peak (baixo), Dip, Peak (alto), cada um com a sua frequência.</figcaption></figure>
+<h3>LR British 73</h3>
+<p>Tudo: quanto mais Drive, mais “calor”. Abaixe o Output para compensar.</p>
+<figure class="tall"><img src="img/analog/British73.png"><figcaption>LR British 73: Drive, High Pass, Low, Mid, 12k, EQ, Phase, Output.</figcaption></figure>
+<h3>LR Proportional 550</h3>
+<p>Caixa, toms, voz: quanto mais ganho, mais estreita a banda.</p>
+<figure class="tall"><img src="img/analog/Proportional550.png"><figcaption>LR Proportional 550: Low/Mid/High (frequência e ganho em degraus), Peak/Shelf, Filter, EQ In.</figcaption></figure>
+<h3>LR Console E</h3>
+<p>Um canal de mesa completo num plugin só.</p>
+<figure class="tall"><img src="img/analog/ConsoleE.png"><figcaption>LR Console E: HPF, LPF, HF/HMF/LMF/LF (com Q e Bell), Ratio, Threshold, Release, Attack, Output.</figcaption></figure>
+<h3>LR Tube Pre</h3>
+<p>Voz, baixo, teclado: cor valvulada.</p>
+<figure class="tall"><img src="img/analog/TubePre.png"><figcaption>LR Tube Pre: Drive, Level, Low (70/100) e High (4.5k/7k/10k) em degraus de 3 dB, Input Z, Polarity.</figcaption></figure>
+<h3>LR Tape 800</h3>
+<p>Mix e master: saturação, grave mais redondo, agudo mais macio. Acrescenta 2 ms de latência.</p>
+<figure class="tall"><img src="img/analog/Tape800.png"><figcaption>LR Tape 800: Speed 7.5/15/30, Input, Output, Bias, Tape, Wow & Flutter, Hiss.</figcaption></figure>
+<h3>LR Plate 140</h3>
+<p>Voz e caixa: reverb brilhante e denso.</p>
+<figure class="tall"><img src="img/analog/Plate140.png"><figcaption>LR Plate 140: Decay, Pre-Delay, Damping, Low Cut, Width, Mix.</figcaption></figure>
+<h3>LR Spring Tank</h3>
+<p>Guitarra, voz retrô: o “boing” das molas.</p>
+<figure class="tall"><img src="img/analog/SpringTank.png"><figcaption>LR Spring Tank: Dwell, Decay, Tone, Low Cut, Mix.</figcaption></figure>
+<h3>LR Space Tape Echo</h3>
+<p>Voz, guitarra, dub: Intensity alto faz o eco se realimentar (com cuidado!).</p>
+<figure class="tall"><img src="img/analog/SpaceEcho.png"><figcaption>LR Space Tape Echo: Mode Selector 1-12, Repeat Rate, Intensity, Echo e Reverb Volume, Bass, Treble, Wow, Input.</figcaption></figure>
+<h3>LR Riff Comp</h3>
+<p>Guitarra: abaixe o Threshold e a compressão aperta sozinha (a 18 dB vira um limitador), com ganho que compensa. Attack mais lento deixa a palhetada passar.</p>
+<figure class="tall"><img src="img/analog/RiffComp.png"><figcaption>LR Riff Comp: Threshold, Attack, Output e o VU de redução.</figcaption></figure>
+
+<h2 style="page-break-before:always">Os 10 reverbs clássicos</h2>
+<p>Dez reverbs inspirados nos aparelhos que fizeram história: os grandes processadores digitais de halls e salas, o reverb com gate dos anos 80, um simulador de salas e uma câmara de eco de verdade. Todos ficam no tipo <b>Reverb</b> da lista de plugins.</p>
+<ul>
+  <li>Em todos, <b>Mix</b> funciona como nos aparelhos: até 50% o som original fica inteiro e o reverb vai entrando; acima de 50% o original vai saindo. Num insert, comece com 20-30%.</li>
+  <li>Os digitais mostram o programa e o tempo de reverb num <b>visor de pontos</b> e se ajustam com <b>faders</b>, como os controles remotos e painéis originais (o valor aparece num balão).</li>
+  <li>Todos têm latência zero.</li>
+</ul>
+<figure><img src="img/32-painel-hall.png"><figcaption>O LR Hall 480 aberto no LiveRig: visores, botões de programa e os faders.</figcaption></figure>
+<table>
+  <tr><th>Plugin</th><th>Inspirado em</th><th>Controles</th></tr>
+  <tr><td><b>LR Hall 480</b></td><td>o grande processador digital de halls (o famoso random hall)</td><td>Programas Random Hall, Concert Hall, Small Hall, Room e Plate; faders Decay, Size, Pre-delay, Diffusion, Bass Mult, Crossover, Treble Decay, Spin, Wander e Mix</td></tr>
+  <tr><td><b>LR Vintage 224</b></td><td>o primeiro grande reverb digital de estúdio</td><td>Decay de graves e de médios separados, Crossover, Treble Decay, Depth, Pre-delay, Diffusion, Chorus e Mix</td></tr>
+  <tr><td><b>LR Digital 250</b></td><td>o primeiro reverberador digital (o das alavancas coloridas)</td><td>Alavancas Reverb Time, Low, High e Pre-delay; programas Reverb e Space; Mix</td></tr>
+  <tr><td><b>LR NonLin 16</b></td><td>o reverb dos anos 80 da caixa com gate</td><td>Programas Ambience, Room, Hall, NonLin (gate) e Reverse; Decay (no NonLin/Reverse é o tamanho do estouro), Pre-delay, HF Damping, Width e Mix</td></tr>
+  <tr><td><b>LR Room 2016</b></td><td>a sala estéreo densa de um processador clássico</td><td>Size, Decay, Position (da frente ao fundo da sala), Diffusion, HF Cut, Low Cut, Pre-delay e Mix</td></tr>
+  <tr><td><b>LR Room Sim QR</b></td><td>o simulador de salas (do armário à catedral)</td><td>Room Size em m³, Decay, Low RT, High Damping, Pre-delay, níveis Early e Reverb, Freeze e Mix</td></tr>
+  <tr><td><b>LR Rev 7</b></td><td>o reverb digital dos anos 80 dos programas clássicos</td><td>Programas Hall, Room, Vocal e Plate; Rev Time, High Ratio, Delay, ER/Rev, Diffusion, LPF, HPF e Mix</td></tr>
+  <tr><td><b>LR Concert 7</b></td><td>o reverb de referência moderno</td><td>Programas de halls, room, chamber e plate; Decay, Size, Pre-delay, Low RT, HF Damp, Diffusion, Early, Reverb e Mix</td></tr>
+  <tr><td><b>LR Studio 6000</b></td><td>o processador de grandes estúdios (tipos de sala)</td><td>Tipos Hall, Church, Club, Arena e Studio; Decay, Size, Pre-delay, Early, Reverb, Hi Cut, Lo Cut, Mod e Mix</td></tr>
+  <tr><td><b>LR Echo Chamber</b></td><td>a câmara de eco de verdade (uma sala de azulejos com caixa e microfones)</td><td>Chamber Small/Medium/Large, Decay, Mic Distance, Low Cut, High Cut, Drive e Mix</td></tr>
+</table>
+<h3>LR Hall 480</h3>
+<p>Voz e instrumentos: o hall clássico dos discos. Spin e Wander dão o movimento suave da cauda.</p>
+<figure class="tall"><img src="img/analog/Hall480.png"><figcaption>LR Hall 480.</figcaption></figure>
+<h3>LR Vintage 224</h3>
+<p>Banda menor e um leve granulado dos conversores da época: o som de muitos discos dos anos 80.</p>
+<figure class="tall"><img src="img/analog/Vintage224.png"><figcaption>LR Vintage 224.</figcaption></figure>
+<h3>LR Digital 250</h3>
+<p>Denso e escuro. Space = um espaço maior.</p>
+<figure class="tall"><img src="img/analog/Digital250.png"><figcaption>LR Digital 250.</figcaption></figure>
+<h3>LR NonLin 16</h3>
+<p>Caixa e bumbo: NonLin dá aquele reverb que corta seco; Reverse cresce até o fim.</p>
+<figure class="tall"><img src="img/analog/NonLin16.png"><figcaption>LR NonLin 16.</figcaption></figure>
+<h3>LR Room 2016</h3>
+<p>Bateria e violões: ambiência natural.</p>
+<figure class="tall"><img src="img/analog/Room2016.png"><figcaption>LR Room 2016.</figcaption></figure>
+<h3>LR Room Sim QR</h3>
+<p>Freeze congela o reverb: o som fica parado no ar até desligar.</p>
+<figure class="tall"><img src="img/analog/RoomSimQR.png"><figcaption>LR Room Sim QR.</figcaption></figure>
+<h3>LR Rev 7</h3>
+<p>Simples e direto; muito usado ao vivo.</p>
+<figure class="tall"><img src="img/analog/Rev7.png"><figcaption>LR Rev 7.</figcaption></figure>
+<h3>LR Concert 7</h3>
+<p>Liso e natural, para quando o reverb não pode aparecer demais.</p>
+<figure class="tall"><img src="img/analog/Concert7.png"><figcaption>LR Concert 7.</figcaption></figure>
+<h3>LR Studio 6000</h3>
+<p>Escolha o tipo de lugar e ajuste o tamanho.</p>
+<figure class="tall"><img src="img/analog/Studio6000.png"><figcaption>LR Studio 6000.</figcaption></figure>
+<h3>LR Echo Chamber</h3>
+<p>O reverb dos discos dos anos 50 e 60. Drive esquenta o amplificador que manda o som para a câmara.</p>
+<figure class="tall"><img src="img/analog/EchoChamber.png"><figcaption>LR Echo Chamber.</figcaption></figure>
+
+<!-- ===================================================================== -->
+<!-- ===================================================================== -->
+<h1 id="cRec"><span class="num">18</span>Gravar as entradas</h1>
+<p>O botão <span class="btn">Gravar</span> (na barra de cima; no celular também) grava as <b>entradas da interface</b>, <b>um arquivo por entrada</b>, para mixar depois ou guardar o show.</p>
+<ol class="steps">
+  <li>Clique em <span class="btn">Gravar</span>. Abre o painel de gravação.</li>
+  <li>Escolha <b>quais entradas</b> gravar (toque nelas; <b>Todas</b> / <b>Nenhuma</b> marcam todas de uma vez). Os medidores mostram o sinal de cada uma.</li>
+  <li>Escolha a <b>pasta</b> e o <b>formato</b>: <b>WAV</b> (24 bits), <b>FLAC</b> (24 bits, menor, sem perda) ou <b>MP3</b> (128 a 320 kbps; só em 32, 44.1 ou 48 kHz).</li>
+  <li>Aperte <b>REC</b>. O contador mostra o tempo gravado; o botão Gravar da barra fica vermelho com o tempo. <b>STOP</b> termina.</li>
+</ol>
+<div class="box warn"><span class="t">Enquanto grava, os plugins param</span>Para nada atrapalhar a gravação, <b>todo o processamento para</b> enquanto o REC está ligado (nenhum plugin, nenhuma mistura, silêncio na saída). Use para gravar o show inteiro direto das entradas, ou um ensaio.</div>
+<figure><img src="img/33-gravar.png"><figcaption>O painel de gravação: entradas, pasta, formato e o transporte (REC, STOP e tempo).</figcaption></figure>
+<p class="small">No Android, na primeira vez, o LiveRig pede acesso à pasta escolhida (<b>Permitir</b>).</p>
+
+<!-- ===================================================================== -->
+<h1 id="cStress"><span class="num">19</span>Teste de carga (Stress)</h1>
+<p>Quantos plugins o seu computador ou celular aguenta? O botão <span class="btn">Stress</span> (na barra de cima; no celular, em <span class="btn">Menu</span> &gt; Teste de carga) mede isso <b>com a interface e o buffer que você está usando agora</b>.</p>
+<ol class="steps">
+  <li>Aperte <span class="btn">Stress</span> e confirme. A sua sessão é <b>guardada</b> e volta <b>igualzinha</b> no fim.</li>
+  <li>O LiveRig vai acrescentando canais com plugins próprios dele (EQ, compressores, cor e um reverb) até o áudio não dar mais conta. <b>Nada é ouvido</b>: os canais do teste não têm saída.</li>
+  <li>O painel mostra quantos plugins já estão rodando, a <b>carga do processador (DSP)</b> agora e o <b>pico</b>, e um gráfico de cada passo. Leva de um a dois minutos; <span class="btn">Parar</span> (ou <span class="key">Esc</span>) interrompe a qualquer hora.</li>
+</ol>
+<figure class="half"><img src="img/stress-panel.png"><figcaption>O teste rodando: plugins, carga agora e pico, e a carga de cada passo (as linhas de 70% e 90%).</figcaption></figure>
+<p>No fim aparece o resultado:</p>
+<ul>
+  <li><b>Limite seguro</b>: quantos plugins rodam com folga (pico de DSP até 70% e sem falhas de áudio). <b>Planeje o show por este número.</b> "1000+" quer dizer que o teste chegou ao máximo dele antes do aparelho.</li>
+  <li><b>Máximo testado</b>: onde ele parou e a carga ali.</li>
+  <li><b>Pontuação</b>: quantos plugins o aparelho levaria com o DSP médio em 100%. Serve para <b>comparar</b> aparelhos e buffers, não para planejar.</li>
+</ul>
+<div class="box tip"><span class="t">Para um resultado justo</span>Feche outros programas antes. Teste de novo depois de mudar o <b>buffer</b>: um buffer maior aguenta mais plugins, com mais latência. Plugins de outras marcas (Waves etc.) pesam diferente dos do LiveRig: com eles, o seu limite real será menor.</div>
+
+<h1 id="c17"><span class="num">20</span>Atalhos</h1>
+<p>Todas as janelas têm um <b>X</b> no canto de cima à direita para fechar. <span class="key">Esc</span> e clicar fora da janela também fecham.</p>
+<table>
+  <tr><th>Atalho</th><th>O que faz</th></tr>
+  <tr><td><span class="key">Ctrl</span>+<span class="key">N</span></td><td>Nova sessão</td></tr>
+  <tr><td><span class="key">Ctrl</span>+<span class="key">O</span></td><td>Abrir sessão</td></tr>
+  <tr><td><span class="key">Ctrl</span>+<span class="key">S</span></td><td>Salvar</td></tr>
+  <tr><td><span class="key">Ctrl</span>+<span class="key">Shift</span>+<span class="key">S</span></td><td>Salvar como</td></tr>
+  <tr><td><span class="key">Ctrl</span>+<span class="key">M</span></td><td>Alternar entre Rack e Mixer</td></tr>
+  <tr><td><span class="key">Esc</span></td><td>Fecha janelas e telas de plugin; limpa a seleção</td></tr>
+  <tr><td><span class="key">Enter</span></td><td>Confirma (botão azul das janelas)</td></tr>
+  <tr><td>Clique / <span class="key">Shift</span>+clique / <span class="key">Ctrl</span>+clique</td><td>Seleciona um canal / um intervalo / adiciona ou tira um</td></tr>
+  <tr><td>Dois cliques no número do canal</td><td>Escolher cor</td></tr>
+  <tr><td>Dois cliques no nome</td><td>Renomear</td></tr>
+  <tr><td>Dois cliques no ganho ou no fader</td><td>Volta para 0 dB</td></tr>
+  <tr><td><span class="key">Shift</span>+rodinha nos plugins de um canal (Rack)</td><td>Rola só a fileira de plugins daquele canal</td></tr>
+  <tr><td>Rodinha nos plugins de uma faixa (Mixer)</td><td>Rola só a coluna de plugins daquela faixa</td></tr>
+  <tr><td>Rodinha do mouse no ganho ou fader</td><td>Ajusta o volume (<span class="key">Shift</span> no Rack / <span class="key">Ctrl</span> no Mixer = passos finos)</td></tr>
+</table>
+
+<!-- ===================================================================== -->
+<h1 id="c18"><span class="num">21</span>Problemas comuns</h1>
+<h3>Não sai som nenhum</h3>
+<ul>
+  <li>A barra de status diz "Nenhum dispositivo de áudio"? Clique em <span class="btn">Áudio</span> e escolha a interface.</li>
+  <li>O canal tem <span class="btn">IN</span> e <span class="btn">OUT</span> escolhidos? Se aparecer "IN -" ou "OUT -", clique e escolha.</li>
+  <li>O <span class="btn">M</span> (mudo) está laranja? Clique para desligar.</li>
+  <li>O ganho ou o fader está em <b>-inf</b>? Dê dois cliques para voltar a 0 dB.</li>
+  <li>Os canais estão marcados na janela <span class="btn">Áudio</span> (entradas e saídas ativas)?</li>
+</ul>
+<h3>Estalos, cliques ou som picotando</h3>
+<ul>
+  <li>Aumente o <b>buffer</b> em <span class="btn">Áudio</span> (ex.: de 128 para 256).</li>
+  <li>Veja o <b>DSP</b> na barra de status. Perto de 100%? Tire plugins pesados ou use as versões "light" deles.</li>
+  <li>Use o driver <b>ASIO</b> da sua interface em vez do áudio comum do Windows.</li>
+  <li>No notebook: ligue na tomada e use o plano de energia <b>Alto desempenho</b>.</li>
+</ul>
+<h3>O som está atrasado</h3>
+<ul>
+  <li>Diminua o buffer (se o computador aguentar).</li>
+  <li>Veja a latência dos plugins (número laranja nos cartões). Troque plugins com muito atraso.</li>
+  <li>O menu do canal mostra a latência total daquele canal.</li>
+</ul>
+<h3>Um plugin não aparece na lista</h3>
+<ul>
+  <li>Ele é VST3? (VST2 e AAX não funcionam.)</li>
+  <li>A pasta dele está em <span class="btn">Plugins</span> &gt; PASTAS VST3? Adicione e clique em <span class="btn blue">Procurar novos plugins</span>.</li>
+</ul>
+<h3>O cartão do plugin diz OFFLINE</h3>
+<p>O plugin não está instalado neste computador (ou você está no Android). Instale o plugin e abra a sessão de novo.</p>
+<h3>O cartão do plugin não tem foto</h3>
+<p>Abra o plugin uma vez (clique no cartão) ou use <span class="btn">Plugins</span> &gt; <span class="btn blue">Abrir só os que faltam</span>.</p>
+<h3>O Android não aparece em "Enviar para Android"</h3>
+<ul>
+  <li>A <b>Depuração USB</b> está ligada? Você aceitou a mensagem no celular?</li>
+  <li>Troque o cabo USB (alguns cabos só carregam, não passam dados).</li>
+  <li>Clique em <span class="btn">Procurar de novo</span>.</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h1 id="c19"><span class="num">22</span>Glossário</h1>
+<table>
+  <tr><th>Palavra</th><th>Significado</th></tr>
+  <tr><td>ASIO</td><td>Tipo de driver de áudio profissional no Windows, com pouco atraso.</td></tr>
+  <tr><td>Buffer</td><td>O tamanho do pedaço de som processado de cada vez. Menor = menos atraso, mais esforço do computador.</td></tr>
+  <tr><td>Bypass</td><td>Desligar um plugin: o som passa sem o efeito.</td></tr>
+  <tr><td>Canal</td><td>Uma fileira do rack: um instrumento ou voz.</td></tr>
+  <tr><td>Chain (cadeia)</td><td>Todos os plugins de um canal salvos juntos.</td></tr>
+  <tr><td>dB</td><td>Decibel, a medida de volume. 0 dB = sem mudança; -inf = sem som.</td></tr>
+  <tr><td>DSP</td><td>Quanto do tempo disponível o processamento de áudio está usando.</td></tr>
+  <tr><td>Fader</td><td>O controle de volume deslizante do Mixer.</td></tr>
+  <tr><td>Insert</td><td>Um dos lugares para plugin de um canal (quantos precisar).</td></tr>
+  <tr><td>Latência</td><td>Atraso entre o som entrar e sair.</td></tr>
+  <tr><td>Mono / Estéreo (ST)</td><td>Mono = um lado só. Estéreo = esquerda e direita.</td></tr>
+  <tr><td>Plugin</td><td>Um efeito de áudio em forma de programa (compressor, EQ, reverb...).</td></tr>
+  <tr><td>Preset</td><td>Os ajustes de um plugin salvos com um nome.</td></tr>
+  <tr><td>Sessão</td><td>O show inteiro salvo num arquivo .liverig.</td></tr>
+  <tr><td>VST3</td><td>O formato de plugin que o LiveRig usa.</td></tr>
+  <tr><td>Mix (seco/molhado)</td><td>A mistura entre o som original e o som do plugin.</td></tr>
+  <tr><td>Sidechain</td><td>Uma segunda entrada de um plugin (compressor, gate) que controla quando ele age, usando o som de outro canal.</td></tr>
+  <tr><td>Equalizador (EQ)</td><td>Efeito que aumenta ou diminui faixas de frequência (graves, médios, agudos).</td></tr>
+  <tr><td>Q</td><td>Num equalizador, o quanto a banda é estreita: Q alto mexe numa faixa pequena; Q baixo, numa faixa larga.</td></tr>
+  <tr><td>AES67</td><td>Padrão aberto de áudio pela rede.</td></tr>
+  <tr><td>Dante</td><td>Sistema de áudio pela rede muito usado em shows; muitos equipamentos Dante também falam AES67.</td></tr>
+  <tr><td>APK</td><td>O arquivo de instalação de um app Android.</td></tr>
+  <tr><td>adb</td><td>Programa do Android que deixa o computador conversar com o celular pelo cabo USB.</td></tr>
+</table>
+<p class="small" style="margin-top:10mm">Este manual acompanha cada versão do LiveRig Host e é atualizado junto com ele.</p>
+
+</main>
+</body>
+</html>

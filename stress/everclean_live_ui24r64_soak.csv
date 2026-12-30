@@ -1,0 +1,3 @@
+instances,seconds,dsp_avg_pct,dsp_max_pct,samples_over_99_5
+8,60,60.1,88.0,0
+9,30,85.8,100.0,8
